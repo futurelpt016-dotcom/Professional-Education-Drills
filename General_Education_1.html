@@ -1,0 +1,2597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>LET Board Exam Reviewer 2027 — General Education</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:
+        radial-gradient(circle at top right,#172554 0%,transparent 35%),
+        radial-gradient(circle at bottom left,#111827 0%,transparent 40%),
+        #070b14;
+    color:#f8fafc;
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+/* ================= PASSWORD GATE ================= */
+
+#password-gate{
+    position:fixed;
+    inset:0;
+    z-index:10000;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    background:
+        radial-gradient(circle at top right,#172554 0%,transparent 40%),
+        radial-gradient(circle at bottom left,#111827 0%,transparent 45%),
+        rgba(7,11,20,.98);
+    backdrop-filter:blur(14px);
+}
+
+.gate-card{
+    width:100%;
+    max-width:420px;
+    background:linear-gradient(145deg,rgba(17,24,39,.98),rgba(15,23,42,.96));
+    border:1px solid #263449;
+    border-radius:20px;
+    padding:28px 24px;
+    text-align:center;
+    box-shadow:0 20px 50px rgba(0,0,0,.55);
+    animation:fadeUp .45s ease;
+}
+
+.gate-badge{
+    display:inline-block;
+    font-size:12px;
+    font-weight:bold;
+    color:#93c5fd;
+    background:rgba(59,130,246,.14);
+    border:1px solid rgba(59,130,246,.4);
+    padding:6px 12px;
+    border-radius:999px;
+    margin-bottom:14px;
+    letter-spacing:.5px;
+}
+
+.gate-card h2{
+    font-size:24px;
+    margin-bottom:8px;
+}
+
+.gate-card p{
+    color:#94a3b8;
+    font-size:14px;
+    line-height:1.6;
+    margin-bottom:20px;
+}
+
+.password-input-wrap{
+    position:relative;
+    margin-bottom:14px;
+}
+
+.password-input{
+    width:100%;
+    padding:14px 48px 14px 16px;
+    border-radius:12px;
+    border:1px solid #334155;
+    background:#0b1220;
+    color:#f8fafc;
+    font-size:15px;
+    outline:none;
+    transition:.2s;
+}
+
+.password-input:focus{
+    border-color:#3b82f6;
+    box-shadow:0 0 0 3px rgba(59,130,246,.2);
+}
+
+.password-input.error{
+    border-color:#ef4444;
+    box-shadow:0 0 0 3px rgba(239,68,68,.2);
+    animation:shake .3s ease;
+}
+
+.toggle-pass-btn{
+    position:absolute;
+    right:8px;
+    top:50%;
+    transform:translateY(-50%);
+    background:transparent;
+    color:#94a3b8;
+    padding:6px 8px;
+    font-size:12px;
+    border-radius:8px;
+}
+
+.toggle-pass-btn:hover{
+    color:#f8fafc;
+    background:rgba(255,255,255,.06);
+}
+
+.unlock-btn{
+    width:100%;
+    background:linear-gradient(135deg,#1d4ed8,#1e40af);
+    color:#fff;
+    padding:14px 18px;
+    border-radius:12px;
+    font-size:15px;
+}
+
+.unlock-btn:hover{
+    filter:brightness(1.08);
+}
+
+.gate-error{
+    min-height:20px;
+    margin-top:12px;
+    font-size:13px;
+    font-weight:bold;
+    color:#f87171;
+}
+
+/* ================= HEADER ================= */
+
+.header{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    z-index:9999;
+    background:rgba(7,11,20,.97);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid #263449;
+    padding:15px 12px;
+    text-align:center;
+    box-shadow:0 8px 30px rgba(0,0,0,.35);
+}
+
+.header h1{
+    font-size:23px;
+    letter-spacing:1.3px;
+    margin-bottom:5px;
+    background:linear-gradient(90deg,#60a5fa,#93c5fd,#3b82f6);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.header p{
+    color:#94a3b8;
+    font-size:13px;
+}
+
+/* ================= MAIN ================= */
+
+.container{
+    width:94%;
+    max-width:900px;
+    margin:auto;
+    padding-top:115px;
+    padding-bottom:40px;
+}
+
+/* ================= HOME ================= */
+
+.home{
+    text-align:center;
+    animation:fadeUp .6s ease;
+}
+
+.home h2{
+    font-size:29px;
+    margin-bottom:12px;
+}
+
+.home-description{
+    color:#94a3b8;
+    line-height:1.7;
+    margin-bottom:22px;
+}
+
+.card{
+    background:linear-gradient(145deg,rgba(17,24,39,.98),rgba(15,23,42,.96));
+    border:1px solid #263449;
+    border-radius:20px;
+    padding:24px;
+    margin-bottom:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,.3);
+    animation:fadeUp .5s ease;
+}
+
+.card:hover{
+    border-color:#3b82f6;
+}
+
+/* ================= START BUTTON ================= */
+
+.start-wrap{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:12px;
+    margin-top:20px;
+}
+
+.start-btn{
+    min-height:105px;
+    color:white;
+    border-radius:16px;
+    padding:18px;
+    border:1px solid #3b82f6;
+    cursor:pointer;
+    font-weight:bold;
+    font-size:16px;
+    background:linear-gradient(135deg,#1e3a8a,#1d4ed8);
+    transition:.25s;
+}
+
+.start-btn:hover{
+    transform:translateY(-4px);
+    box-shadow:0 12px 28px rgba(29,78,216,.35);
+}
+
+/* ================= BUTTON ================= */
+
+button{
+    border:none;
+    cursor:pointer;
+    font-weight:bold;
+    border-radius:12px;
+    padding:13px 18px;
+    font-size:14px;
+    transition:.2s;
+}
+
+button:active{
+    transform:scale(.96);
+}
+
+button:disabled{
+    cursor:not-allowed;
+}
+
+/* ================= REVIEWER ================= */
+
+#reviewer{
+    display:none;
+}
+
+.top-bar{
+    position:sticky;
+    top:78px;
+    z-index:100;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+    padding:8px 0;
+}
+
+.progress{
+    color:#cbd5e1;
+    font-size:14px;
+    background:rgba(15,23,42,.94);
+    border:1px solid #263449;
+    padding:9px 13px;
+    border-radius:10px;
+}
+
+.timer{
+    background:linear-gradient(135deg,#1e3a8a,#1d4ed8);
+    border:1px solid #3b82f6;
+    padding:9px 15px;
+    border-radius:10px;
+    font-weight:bold;
+    min-width:75px;
+    text-align:center;
+}
+
+.timer.warning{
+    background:#451a03;
+    border-color:#f59e0b;
+    color:#fbbf24;
+    animation:pulse .8s infinite;
+}
+
+.question{
+    font-size:20px;
+    line-height:1.65;
+    margin-bottom:22px;
+    animation:questionIn .4s ease;
+}
+
+.choice{
+    display:block;
+    width:100%;
+    text-align:left;
+    background:linear-gradient(135deg,#172033,#1e293b);
+    color:#f8fafc;
+    margin:11px 0;
+    border:1px solid #334155;
+}
+
+.choice:hover:not(:disabled){
+    background:#243249;
+    border-color:#eab308;
+    transform:translateX(4px);
+}
+
+/* YELLOW HIGHLIGHT KAPAG SUMAGOT */
+.choice.selected{
+    background:linear-gradient(135deg,#ca8a04,#eab308);
+    color:#070b14;
+    border-color:#fde047;
+    box-shadow:0 0 14px rgba(234,179,8,.45);
+}
+
+.navigation{
+    display:flex;
+    gap:10px;
+    margin-top:22px;
+}
+
+.navigation button{
+    flex:1;
+}
+
+.prev-btn{
+    background:#334155;
+    color:white;
+}
+
+.next-btn{
+    background:linear-gradient(135deg,#1d4ed8,#1e40af);
+    color:white;
+}
+
+/* ================= RESULT ================= */
+
+#result{
+    display:none;
+    animation:resultIn .6s ease;
+}
+
+.result-title{
+    text-align:center;
+    font-size:28px;
+    margin-bottom:20px;
+}
+
+.overall-card{
+    text-align:center;
+    padding:25px;
+    border-radius:20px;
+    background:linear-gradient(145deg,#111827,#0f172a);
+    border:1px solid #334155;
+    margin-bottom:20px;
+}
+
+.overall-label{
+    color:#94a3b8;
+    font-size:14px;
+    margin-bottom:8px;
+}
+
+.overall-score{
+    font-size:48px;
+    font-weight:bold;
+    color:#60a5fa;
+    margin:8px 0;
+}
+
+.overall-status{
+    display:inline-block;
+    padding:10px 25px;
+    border-radius:30px;
+    font-weight:bold;
+    margin-top:10px;
+}
+
+.status-pass{
+    color:#22c55e;
+    background:rgba(34,197,94,.12);
+    border:1px solid #22c55e;
+}
+
+.status-fail{
+    color:#ef4444;
+    background:rgba(239,68,68,.12);
+    border:1px solid #ef4444;
+}
+
+/* ================= SUBJECT RESULT ================= */
+
+.subject-result{
+    background:linear-gradient(145deg,#111827,#0f172a);
+    border:1px solid #263449;
+    border-radius:18px;
+    overflow:hidden;
+    margin-bottom:15px;
+}
+
+.gened-title{
+    padding:15px 18px;
+    background:linear-gradient(135deg,#1e3a8a,#1e40af);
+    font-weight:bold;
+}
+
+.result-row{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    padding:13px 18px;
+    border-bottom:1px solid #263449;
+}
+
+.result-row:last-child{
+    border-bottom:none;
+}
+
+.result-label{
+    color:#94a3b8;
+}
+
+.result-value{
+    font-weight:bold;
+}
+
+.weighted{
+    color:#60a5fa;
+}
+
+.area-status{
+    padding:12px 18px;
+    text-align:center;
+    font-weight:bold;
+    border-top:1px solid #263449;
+}
+
+.area-pass{
+    color:#22c55e;
+    background:rgba(34,197,94,.08);
+}
+
+.area-fail{
+    color:#ef4444;
+    background:rgba(239,68,68,.08);
+}
+
+/* ================= FEEDBACK CARD ================= */
+
+.motivation-quote{
+    margin-top:14px;
+    padding:14px 16px;
+    background:rgba(234,179,8,.1);
+    border-left:4px solid #eab308;
+    border-radius:10px;
+    color:#fde047;
+    font-style:italic;
+    text-align:center;
+    line-height:1.6;
+}
+
+/* ================= REVIEW LIST (AFTER EXAM) ================= */
+
+.review-item{
+    background:linear-gradient(145deg,#111827,#0f172a);
+    border:1px solid #263449;
+    border-radius:16px;
+    padding:20px;
+    margin-bottom:16px;
+    line-height:1.7;
+}
+
+.review-item.correct-card{
+    border-left:4px solid #22c55e;
+}
+
+.review-item.wrong-card{
+    border-left:4px solid #ef4444;
+}
+
+.review-q{
+    font-size:17px;
+    font-weight:bold;
+    margin-bottom:12px;
+    color:#f8fafc;
+}
+
+.review-ans{
+    font-size:14px;
+    margin-bottom:6px;
+}
+
+.item-feedback{
+    margin-top:8px;
+    font-size:14px;
+    font-weight:bold;
+}
+
+.rationale-box{
+    margin-top:14px;
+    padding:16px;
+    background:#0b1220;
+    border-radius:12px;
+    border:1px solid #263449;
+}
+
+.rationale-box strong{
+    color:#60a5fa;
+}
+
+.keywords{
+    color:#fbbf24;
+    font-weight:bold;
+    margin-top:10px;
+}
+
+.let-tip{
+    margin-top:10px;
+    padding:12px 14px;
+    background:rgba(59,130,246,.12);
+    border:1px solid #3b82f6;
+    border-radius:10px;
+    color:#93c5fd;
+    font-size:14px;
+}
+
+/* ================= FORMULA ================= */
+
+.formula-box{
+    margin:20px 0;
+    padding:18px;
+    background:#080d18;
+    border:1px solid #263449;
+    border-radius:12px;
+    line-height:1.8;
+}
+
+.formula-box strong{
+    color:#60a5fa;
+}
+
+/* ================= BUTTONS RESULT ================= */
+
+.restart-btn{
+    width:100%;
+    background:linear-gradient(135deg,#1d4ed8,#1e40af);
+    color:white;
+    margin-top:10px;
+}
+
+.home-btn{
+    width:100%;
+    background:#334155;
+    color:white;
+    margin-top:10px;
+}
+
+/* ================= FOOTER ================= */
+
+.footer{
+    text-align:center;
+    padding:30px 15px;
+    color:#64748b;
+    font-size:13px;
+}
+
+/* ================= ANIMATIONS ================= */
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(18px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes questionIn{
+    from{
+        opacity:0;
+        transform:translateX(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateX(0);
+    }
+}
+
+@keyframes resultIn{
+    from{
+        opacity:0;
+        transform:scale(.95);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+@keyframes pulse{
+    0%,100%{
+        box-shadow:0 0 0 rgba(245,158,11,0);
+    }
+    50%{
+        box-shadow:0 0 20px rgba(245,158,11,.35);
+    }
+}
+
+@keyframes shake{
+    0%,100%{ transform:translateX(0); }
+    25%{ transform:translateX(-6px); }
+    75%{ transform:translateX(6px); }
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:650px){
+
+    .header h1{
+        font-size:19px;
+    }
+
+    .header p{
+        font-size:11px;
+    }
+
+    .container{
+        width:92%;
+        padding-top:105px;
+    }
+
+    .start-btn{
+        min-height:80px;
+    }
+
+    .question{
+        font-size:18px;
+    }
+
+    .top-bar{
+        top:75px;
+    }
+
+    .navigation{
+        flex-direction:column;
+    }
+
+    .overall-score{
+        font-size:40px;
+    }
+
+    .result-row{
+        font-size:14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =====================================================
+     PASSWORD GATE
+===================================================== -->
+
+<div id="password-gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+    <div class="gate-card">
+        <div class="gate-badge">PROTECTED ACCESS</div>
+        <h2 id="gateTitle">Enter Password</h2>
+        <p>Please enter the correct password to access the LET Board Exam Reviewer.</p>
+
+        <form id="passwordForm" onsubmit="verifyPassword(event)">
+            <div class="password-input-wrap">
+                <input
+                    type="password"
+                    id="passwordInput"
+                    class="password-input"
+                    placeholder="Enter password..."
+                    autocomplete="off"
+                    required
+                >
+                <button
+                    type="button"
+                    class="toggle-pass-btn"
+                    id="togglePassBtn"
+                    onclick="togglePasswordVisibility()"
+                >
+                    SHOW
+                </button>
+            </div>
+
+            <button type="submit" class="unlock-btn">
+                ENTER REVIEWER →
+            </button>
+        </form>
+
+        <div id="gateError" class="gate-error" aria-live="polite"></div>
+    </div>
+</div>
+
+
+<header class="header">
+
+    <h1>LET BOARD EXAM REVIEWER 2027</h1>
+
+    <p>
+        General Education Only • English, Filipino, Mathematics, Science &amp; Social Studies
+    </p>
+
+</header>
+
+
+<main class="container" id="mainContent" style="display:none;">
+
+<!-- =====================================================
+     HOME
+===================================================== -->
+
+<section id="home" class="home">
+
+    <div class="card">
+
+        <h2>General Education Reviewer</h2>
+
+        <p class="home-description">
+            Simulate the real board exam experience: see only the <strong>Questions and Choices</strong>
+            with a <strong>1-minute timer</strong> per item. After finishing the entire drill,
+            you will view your score breakdown along with the full <strong>Rationale</strong>,
+            <strong>Keywords</strong>, and <strong>LET Tips for Teacher</strong>.
+        </p>
+
+        <div class="start-wrap">
+
+            <button
+                class="start-btn"
+                onclick="startGenEd()">
+
+                START GENERAL EDUCATION DRILL
+                <br>
+                <small>20% Licensure Weight • 75% Passing Benchmark</small>
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div class="card">
+
+        <h3>General Education Grading &amp; Target</h3>
+
+        <br>
+
+        <p class="home-description">
+
+            General Education Weight in LET (Secondary) = <b>20%</b>
+            <br>
+            Passing Benchmark = <b>75%</b>
+            <br>
+            Timer per Item = <b>01:00 (60 seconds)</b>
+
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     REVIEWER (QUESTIONS & ANSWERS ONLY)
+===================================================== -->
+
+<section id="reviewer">
+
+    <div class="top-bar">
+
+        <div
+            class="progress"
+            id="progress">
+
+            Question 1 of 1
+
+        </div>
+
+        <div
+            class="timer"
+            id="timer">
+
+            01:00
+
+        </div>
+
+    </div>
+
+
+    <div class="card">
+
+        <div
+            id="question"
+            class="question">
+        </div>
+
+
+        <div id="choices"></div>
+
+
+        <div class="navigation">
+
+            <button
+                class="prev-btn"
+                onclick="previousQuestion()">
+
+                ← PREVIOUS
+
+            </button>
+
+
+            <button
+                class="next-btn"
+                onclick="nextQuestion()">
+
+                NEXT →
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     FINAL RESULT & FULL REVIEW
+===================================================== -->
+
+<section id="result">
+
+    <h2 class="result-title">
+        GENERAL EDUCATION REVIEW RESULT
+    </h2>
+
+
+    <div class="overall-card">
+
+        <div class="overall-label">
+            GENERAL EDUCATION PERCENTAGE SCORE
+        </div>
+
+        <div
+            class="overall-score"
+            id="genEdPercentBig">
+
+            0.00%
+
+        </div>
+
+        <div
+            id="overallStatus"
+            class="overall-status">
+
+            RESULT
+
+        </div>
+
+    </div>
+
+
+    <!-- GENED BREAKDOWN -->
+
+    <div class="subject-result">
+
+        <div class="gened-title">
+            GENERAL EDUCATION — 20% WEIGHT
+        </div>
+
+        <div class="result-row">
+
+            <span class="result-label">
+                Raw Score
+            </span>
+
+            <span
+                class="result-value"
+                id="genEdRaw">
+
+                0 / 0
+
+            </span>
+
+        </div>
+
+        <div class="result-row">
+
+            <span class="result-label">
+                Percentage Score
+            </span>
+
+            <span
+                class="result-value"
+                id="genEdPercent">
+
+                0.00%
+
+            </span>
+
+        </div>
+
+        <div class="result-row">
+
+            <span class="result-label">
+                Weighted Contribution (out of 20)
+            </span>
+
+            <span
+                class="result-value weighted"
+                id="genEdWeighted">
+
+                0.00
+
+            </span>
+
+        </div>
+
+        <div
+            id="genEdStatus"
+            class="area-status">
+
+            STATUS
+
+        </div>
+
+    </div>
+
+
+    <!-- COMPUTATION -->
+
+    <div class="card">
+
+        <h3>
+            Score Computation
+        </h3>
+
+        <div
+            class="formula-box"
+            id="genEdFormula">
+        </div>
+
+    </div>
+
+
+    <!-- MESSAGE / SCORE-BASED FEEDBACK -->
+
+    <div class="card">
+
+        <h3 id="feedbackHeadline" style="text-align:center;margin-bottom:10px;color:#60a5fa;"></h3>
+
+        <p
+            id="resultMessage"
+            style="
+                text-align:center;
+                color:#cbd5e1;
+                line-height:1.7;
+            ">
+        </p>
+
+        <div id="motivationQuote" class="motivation-quote"></div>
+
+    </div>
+
+
+    <!-- FULL ANSWER REVIEW (RATIONALE, KEYWORDS, LET TIPS FOR TEACHER) -->
+
+    <div class="card">
+
+        <h3 style="margin-bottom:18px;text-align:center;color:#93c5fd;">
+            Answer Key, Rationale, Keywords &amp; LET Tips for Teacher
+        </h3>
+
+        <div id="reviewList"></div>
+
+    </div>
+
+
+    <button
+        class="restart-btn"
+        onclick="startGenEd()">
+
+        🔄 REVIEW AGAIN
+
+    </button>
+
+
+    <button
+        class="home-btn"
+        onclick="goHome()">
+
+        ← BACK TO HOME
+
+    </button>
+
+</section>
+
+</main>
+
+
+<footer class="footer" id="mainFooter" style="display:none;">
+    LET Board Exam Reviewer 2027 • General Education
+</footer>
+
+
+<script>
+
+/* =====================================================
+   PASSWORD GATE LOGIC
+===================================================== */
+
+const ACCESS_PASSWORD = "Morales, Joel G., LPT 2027";
+
+function togglePasswordVisibility(){
+    const input = document.getElementById("passwordInput");
+    const btn = document.getElementById("togglePassBtn");
+    if(input.type === "password"){
+        input.type = "text";
+        btn.textContent = "HIDE";
+    } else {
+        input.type = "password";
+        btn.textContent = "SHOW";
+    }
+}
+
+function verifyPassword(event){
+    event.preventDefault();
+    const input = document.getElementById("passwordInput");
+    const errorEl = document.getElementById("gateError");
+    const entered = input.value;
+
+    if(entered === ACCESS_PASSWORD){
+        errorEl.textContent = "";
+        input.classList.remove("error");
+        document.getElementById("password-gate").style.display = "none";
+        document.getElementById("mainContent").style.display = "block";
+        document.getElementById("mainFooter").style.display = "block";
+    } else {
+        input.classList.remove("error");
+        void input.offsetWidth;
+        input.classList.add("error");
+        errorEl.textContent = "Incorrect password. Please try again.";
+        input.select();
+    }
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+    const input = document.getElementById("passwordInput");
+    if(input){
+        input.focus();
+    }
+});
+
+/* =====================================================
+   GENERAL EDUCATION QUESTION BANK
+   (AUGUST 21, 2026 - COACH JUN - GURONG PINOY)
+   December 18, 2026
+===================================================== */
+
+const genEdQuestions = [
+    {
+        question: "Which of the following folk dances did NOT originate in Mexico?",
+        choices: [
+            "Jarabe Tapatio",
+            "La Bamba",
+            "Polka",
+            "Mexican Hat Dance"
+        ],
+        answer: "Polka",
+        rationale: "Ang Polka ay isang traditional folk dance na nagmula sa Bohemia (present-day Czech Republic) sa Europe, hindi sa Mexico.<br><br>"+
+        "Samantalang ang Jarabe Tapatío, La Bamba, at Mexican Hat Dance ay associated sa Mexican folk dance and culture.",
+        keywords: "<br>Polka – Bohemia, Czech Republic, Europe<br>"+
+        "Jarabe Tapatío – Mexico<br>"+
+        "La Bamba – Veracruz, Mexico<br>"+
+        "Mexican Hat Dance – Mexico",
+        tip: "<br>1. Polka = Czech Republic – Tandaan na European dance ito.<br>"+
+        "2. Jarabe Tapatío = Mexico – Kilala bilang Mexican Hat Dance.<br>"+
+        "3. La Bamba = Veracruz – Traditional Mexican folk song and dance.<br>"+
+        "4. Kapag ang tanong ay DID NOT ORIGINATE, hanapin ang choice na hindi kabilang sa bansang tinutukoy.<br>"+
+        "5. I-associate ang folk dance sa country of origin para madaling maalala sa LET.<br>"+
+        "Memory Trick<br>"+
+        "POLKA = EUROPE 🇪🇺<br>"+
+        "JARABE + LA BAMBA = MEXICO 🇲🇽<br>"+
+        "LET Exam Reminder: Basahin nang mabuti ang words na NOT, EXCEPT, LEAST, at FALSE dahil maaaring baliktad ang hinahanap na sagot."
+    },
+    {
+        question: "Which essay by Jose Rizal was published in four parts in La Solidaridad?",
+        choices: [
+            "The Indolence of the Filipinos",
+            "The Philippines a Century Hence",
+            "Letter to the Women of Malolos",
+            "El Amor Patrio"
+        ],
+        answer: "The Philippines a Century Hence",
+        rationale: "Ang The Philippines: A Century Hence (Filipinas dentro de cien años) ay isang famous essay ni Dr. Jose Rizal na inilathala sa La Solidaridad in four installments from 1889 to 1890.<br><br>"+
+        "Tinalakay dito ni Rizal ang posibleng kinabukasan ng Pilipinas, lalo na ang epekto ng Spanish colonial rule at ang posibilidad ng pagbabago o kalayaan.",
+        keywords: "<br>The Philippines: A Century Hence – Four installments<br>"+
+        "Jose Rizal – Author<br>"+
+        "La Solidaridad – Newspaper<br>"+
+        "Future of the Philippines – Main topic",
+        tip: "<br>Century Hence = Future of the Philippines.<br>"+
+        "Indolence of the Filipinos = Five installments.<br>"+
+        "El Amor Patrio = Love of Country.<br>"+
+        "Women of Malolos = Women's education and empowerment.<br>"+
+        "Memory Trick:<br>"+
+        "Century = Future<br>"+
+        "Indolence = Laziness misconception<br>"+
+        "Amor Patrio = Love of Country<br>"+
+        "Exam Tip: Kapag nakita ang keyword na FOUR INSTALLMENTS, i-associate ito sa The Philippines: A Century Hence."
+    },
+    {
+        question: "Which of the following is a traditional epic of the Maranao people of Mindanao?",
+        choices: [
+            "Biag ni Lam-ang",
+            "Darangen",
+            "Hinilawod",
+            "Ibalong"
+        ],
+        answer: "Darangen",
+        rationale: "Ang Darangen ay isang traditional epic ng Maranao people sa Mindanao. Naglalaman ito ng mga kuwento tungkol sa heroic adventures, bravery, love, leadership, at traditions ng mga Maranao.<br><br>"+
+        "Kinikilala rin ito ng UNESCO bilang Masterpiece of the Oral and Intangible Heritage of Humanity.",
+        keywords: "<br>Darangen – Maranao, Mindanao<br>"+
+        "Biag ni Lam-ang – Ilocano epic, Northern Luzon<br>"+
+        "Hinilawod – Panay, Visayas; Sulodnon people<br>"+
+        "Ibalong – Bicol epic",
+        tip: "<br>Epic  Origin / People<br>"+
+        "Darangen    Maranao – Mindanao<br>"+
+        "Biag ni Lam-ang Ilocano – Ilocos<br>"+
+        "Hinilawod   Panay – Visayas<br>"+
+        "Ibalong Bicol – Luzon<br>"+
+        "Memory Trick<br>"+
+        "DARAngen = MARAnao<br>"+
+        "LAM-ANG = Ilocano<br>"+
+        "HINILAWOD = Panay<br>"+
+        "IBALONG = Bicol<br>"+
+        "LET Exam Tip: I-memorize ang Philippine epics kasama ang kanilang ethnic group at geographical origin. Madalas na ginagamit ang mga ito sa General Education questions."
+    },
+    {
+        question: "By playing his violin in public places, Giolopez Cabayao brought classical violin music to the",
+        choices: [
+            "halls",
+            "musicians",
+            "elite",
+            "masses"
+        ],
+        answer: "masses",
+        rationale: "Si Gilopez (Gio) Cabayao ay isang Filipino violinist na nagdala ng classical violin music sa ordinaryong tao sa pamamagitan ng pagtugtog sa mga public places.<br><br>"+
+        "Layunin niyang gawing accessible ang classical music hindi lamang para sa mayayaman o privileged people kundi pati sa masses (karaniwang mamamayan).",
+        keywords: 
+        "<br>Gilopez Cabayao – Filipino violinist<br>"+
+        "Violin – Classical music instrument<br>"+
+        "Public places – Lugar kung saan siya tumutugtog<br>"+
+        "Masses – Ordinary people / karaniwang mamamayan<br>"+
+        "Accessibility – Music for everyone",
+        tip: "<br>1. Gilopez Cabayao = Violinist<br>"+
+        "2. Classical music = Masses<br>"+
+        "3. Public performances = Accessible music<br>"+
+        "4. Kapag nakita ang word na masses, tandaan na tumutukoy ito sa ordinaryong mamamayan, hindi sa elite.<br>"+
+        "Memory Trick<br>"+
+        "CABAYAO = CLASSICAL MUSIC FOR THE MASSES<br>"+
+        "Exam Tip: I-associate ang Filipino artists sa kanilang contribution sa Philippine arts and culture."
+    },
+    {
+        question: "To which major biome does the Philippines belong?",
+        choices: [
+            "Tropical rainforest",
+            "Temperate grassland",
+            "Mediterranean woodland",
+            "Boreal coniferous forest"
+        ],
+        answer: "Tropical rainforest",
+        rationale: "Ang Philippines ay kabilang sa Tropical Rainforest Biome dahil matatagpuan ito malapit sa equator at may tropical climate.<br><br>"+
+        "Nakakaranas ang bansa ng mataas na temperatura, humidity, at maraming rainfall na sumusuporta sa paglago ng iba't ibang halaman at puno.",
+        keywords: "<br>Tropical Rainforest – Main biome associated with the Philippines.<br>"+
+        "Equator – Malapit sa equator ang Pilipinas.<br>"+
+        "High rainfall – Mataas na pag-ulan.<br>"+
+        "High humidity – Mataas na moisture sa hangin.<br>"+
+        "Biodiversity – Maraming uri ng halaman at hayop.",
+        tip: "<br>Biome Common Location / Climate<br>"+
+        "Tropical Rainforest Philippines, Amazon<br>"+
+        "Temperate Grassland Prairies, Steppes<br>"+
+        "Mediterranean Woodland  Mediterranean region<br>"+
+        "Boreal Coniferous Forest    Canada, Siberia<br>"+
+        "Memory Trick<br>"+
+        "Tropical = Hot and Wet<br>"+
+        "Temperate = Moderate Climate<br>"+
+        "Mediterranean = Dry Summer<br>"+
+        "Boreal = Cold Forest<br>"+
+        "LET Exam Tip: Kapag nakita ang Philippines, equator, high rainfall, at high humidity, i-associate ang mga ito sa Tropical Climate at Tropical Rainforest.."
+    },
+
+    {
+        question: "Which of the following is NOT a type of architecture?",
+        choices: [
+            "Commercial architecture",
+            "Residential architecture",
+            "Interior architecture",
+            "Stage architecture"
+        ],
+        answer: "Stage architecture",
+        rationale: "Stage Architecture is NOT generally recognized as a standard major type or classification of architecture.<br><br>"+
+        "The other choices are recognized architectural fields:<br>"+
+        "A. Commercial Architecture – Focuses on designing buildings used for business and commercial purposes, such as offices, malls, hotels, and shopping centers.<br>"+
+        "B. Residential Architecture – Deals with designing houses, apartments, condominiums, and other living spaces.<br>"+
+        "C. Interior Architecture – Focuses on the design and organization of interior spaces, including functionality, safety, aesthetics, and space planning.<br>"+
+        "D. Stage Architecture – Primarily refers to the design and arrangement of theatrical stages and performance spaces. It is more closely associated with stage design or theater design rather than a standard architectural classification.",
+        keywords: "<br>Commercial – Business establishments<br>"+
+        "Residential – Houses and living spaces<br>"+
+        "Interior – Indoor spaces and functionality<br>"+
+        "Stage – Theater and performance",
+        tip: "<br>Tandaan ang word na 'NOT'. – Kapag NOT ang tanong, hanapin kung alin ang hindi kabilang sa given classification.<br>"+
+        "Commercial = Business. – Kapag mall, office building, or hotel, Commercial Architecture ang sagot.<br>"+
+        "Residential = Bahay. – Kapag house, apartment, or condominium, Residential Architecture.<br>"+
+        "Interior = Inside spaces. – Focus sa arrangement, functionality, at aesthetics ng interior.<br>"+
+        "Stage = Theater. – Huwag agad i-associate ang stage design sa regular architectural classifications.<br><br>"+
+        "BOARD EXAM MEMORY TIP<br>"+
+        "Commercial = Negosyo<br>"+
+        "Residential = Tirahan<br>"+
+        "Interior = Loob ng building<br>"+
+        "Stage = Performance<br>"+
+        "Final Answer: Stage Architecture<br>"+
+        "Remember: Sa board exam, basahin nang mabuti ang keywords na NOT, EXCEPT, LEAST, at INCORRECT dahil madalas dito nagkakamali ang examinees."
+    },
+
+    {
+        question: "Whom did Jose Rizal refer to as his “dulce extranjera”?",
+        choices: [
+            "Leonor Rivera",
+            "Josephine Bracken",
+            "Gertrude Beckett",
+            "Segunda Katigbak"
+        ],
+        answer: "Josephine Bracken",
+        rationale: "Jose Rizal referred to Josephine Bracken as his “dulce extranjera,” which means “sweet foreigner” in English.<br><br>"+
+        "Si Josephine Bracken ay isang Irish woman na nakilala ni Rizal sa Dapitan. Naging companion niya ito during his exile, at itinuring niya itong kanyang asawa.<br><br>"+
+        "Explanation of Choices<br>"+
+        "A. Leonor Rivera – Childhood sweetheart ni Rizal.<br>"+
+        "B. Josephine Bracken – Irish woman na naging companion at asawa ni Rizal sa Dapitan.<br>"+
+        "C. Gertrude Beckett – English woman na nakilala ni Rizal sa London.<br>"+
+        "D. Segunda Katigbak – Itinuturing na first love ni Rizal.",
+        keywords: "<br>Dulce Extranjera – Josephine Bracken<br>"+
+        "Irish woman – Josephine Bracken<br>"+
+        "Dapitan – Josephine Bracken<br>"+
+        "First Love – Segunda Katigbak<br>"+
+        "Childhood Sweetheart – Leonor Rivera",
+        tip: "<br>Kapag nakita ang keyword na Dulce Extranjera, tandaan si Josephine Bracken.<br>"+
+        "Kapag Irish woman, Josephine Bracken ang sagot.<br>"+
+        "Kapag First Love, Segunda Katigbak.<br>"+
+        "Kapag Childhood Sweetheart, Leonor Rivera.<br>"+
+        "I-connect ang Dapitan kay Josephine Bracken dahil doon sila nagkasama ni Rizal.<br><br>"+
+        "Memory Trick:<br>"+
+        "Josephine = Irish + Dapitan + Dulce Extranjera."
+    },
+
+     {
+        question: "Bodabil, a popular theatrical entertainment in the Philippines, developed during which period rather than the Spanish colonial era?",
+        choices: [
+            "Precolonial period",
+            "Spanish colonial period",
+            "American colonial period",
+            "Japanese occupation period"
+        ],
+        answer: "American colonial period",
+        rationale: "Ang Bodabil (Vaudeville) ay isang popular theatrical entertainment sa Pilipinas na umunlad noong American Colonial Period (1898–1946).<br>"+
+        "Nagmula ito sa American vaudeville, isang uri ng stage entertainment na nagtatampok ng iba't ibang performances sa iisang palabas.<br><br>"+
+        "Kabilang sa mga performances nito ang:<br>"+
+        "Singing – Pag-awit<br>"+
+        "Dancing – Pagsasayaw<br>"+
+        "Comedy – Pagpapatawa<br>"+
+        "Magic tricks – Magic performances<br>"+
+        "Acrobatic acts – Acrobatics<br>"+
+        "Musical performances – Mga pagtatanghal na musikal<br>"+
+        "Naging popular ang Bodabil sa Pilipinas dahil pinagsasama nito ang iba't ibang uri ng entertainment na nagbibigay-aliw sa mga manonood.<br><br>"+
+        "Explanation of Choices<br>"+
+        "A. Precolonial Period – Panahon bago dumating ang mga mananakop. Ang entertainment ay nakasentro sa indigenous rituals, dances, music, at oral traditions.<br>"+
+        "B. Spanish Colonial Period – Panahon kung kailan naging popular ang religious theatrical performances tulad ng Moro-Moro, Senakulo, at Zarzuela.<br>"+
+        "C. American Colonial Period – CORRECT ANSWER. Dito umunlad ang Bodabil, na hango sa American vaudeville.<br>"+
+        "D. Japanese Occupation Period – Panahon ng World War II kung kailan naapektuhan ang theatrical performances dahil sa digmaan at censorship.",
+        
+        keywords: "<br>Bodabil – American Colonial Period<br>"+
+        "Vaudeville – Variety entertainment<br>"+
+        "Singing and Dancing – Bodabil<br>"+
+        "Comedy and Magic Acts – Bodabil<br>"+
+        "Moro-Moro – Spanish Colonial Period<br>"+
+        "Senakulo – Spanish Colonial Period<br>"+
+        "Indigenous Rituals – Precolonial Period<br>"+
+        "Wartime Theater – Japanese Occupation",
+        
+        tip: "<br>Kapag nakita ang keyword na Bodabil, automatic na i-connect ito sa American Colonial Period.<br>"+
+        "Tandaan ang mga sumusunod:<br>"+
+        "Bodabil = American Period<br>"+
+        "Vaudeville = Variety Show<br>"+
+        "Moro-Moro = Spanish Period<br>"+
+        "Senakulo = Spanish Period<br>"+
+        "Indigenous Rituals = Precolonial Period<br><br>"+
+        "Exam Strategy:<br>"+
+        "Kapag ang tanong ay tungkol sa theatrical entertainment, alamin kung anong historical period ito umunlad. Huwag basta mag-assume na lahat ng traditional Filipino theater ay nagsimula noong Spanish period.<br><br>"+
+        "Memory Trick:<br>"+
+        "BODABIL = AMERICAN = VAUDEVILLE<br>"+
+        "Isipin ang Bodabil bilang isang variety show na may singing, dancing, comedy, at magic.<br>"+
+        "LET EXAM TIP: Kapag Bodabil ang nabasa mo sa choices, piliin ang American Colonial Period"
+    },
+
+    {
+        question: "Which generation is generally associated with those born from the mid-1960s to early 1980s and is known for growing up during the rise of personal computers and cable television?",
+        choices: [
+            "Baby Boomers",
+            "Generation X",
+            "Millennials",
+            "Generation Z"
+        ],
+        answer: "Generation X",
+        rationale: "Ang Generation X (Gen X) ay tumutukoy sa mga taong ipinanganak approximately from 1965 to 1980.<br>"+
+        "Kilala ang generation na ito bilang mga taong lumaki sa panahon ng technological transition, kung saan nagsimulang sumikat ang personal computers, cable television, video games, at modern communication technologies.<br><br>"+
+        "Tinatawag din silang digital pioneers dahil naranasan nila ang buhay bago at pagkatapos ng pag-unlad ng modern technology.<br><br>"+
+        "Explanation of Choices<br>"+
+        "A. Baby Boomers – Mga ipinanganak approximately from 1946 to 1964. Kilala sila bilang generation pagkatapos ng World War II, noong nagkaroon ng malaking pagtaas sa birth rate.<br>"+
+        "B. Generation X – CORRECT ANSWER. Mga ipinanganak approximately from 1965 to 1980. Lumaki sila sa panahon ng pag-usbong ng personal computers, cable television, at iba pang technological developments.<br>"+
+        "C. Millennials (Generation Y) – Mga ipinanganak approximately from 1981 to 1996. Sila ang generation na nakaranas ng transition mula analog to digital technology at paglago ng internet.<br>"+
+        "D. Generation Z – Mga ipinanganak approximately from 1997 to 2012. Kilala bilang digital natives dahil lumaki sila na may internet, smartphones, social media, at digital technology.",
+        
+        keywords: "<br>Baby Boomers – 1946–1964<br>"+
+        "Generation X – 1965–1980<br>"+
+        "Millennials / Gen Y – 1981–1996<br>"+
+        "Generation Z – 1997–2012<br>"+
+        "Personal Computers – Generation X<br>"+
+        "Cable Television – Generation X<br>"+
+        "Digital Natives – Generation Z<br>"+
+        "Internet Revolution – Millennials",
+        
+        tip: "<br>Kapag nakita ang mga sumusunod na keywords, tandaan ang katumbas na generation:<br>"+
+        "Baby Boomers – Post-World War II birth boom.<br>"+
+        "Generation X – Personal computers and cable TV.<br>"+
+        "Millennials – Internet expansion and digital transition.<br>"+
+        "Generation Z – Smartphones, social media, and digital natives.<br>"+
+        "Exam Strategy:<br>"+
+        "Focus on the technological environment kung saan lumaki ang bawat generation.<br>"+
+        "Kung ang tanong ay tungkol sa personal computers at cable television, piliin ang Generation X.<br><br>"+
+        "Memory Trick:<br>"+
+        "B – X – Y – Z<br>"+
+        "Baby Boomers = Post-war babies<br>"+
+        "Gen X = Computers and Cable TV<br>"+
+        "Gen Y = Internet generation<br>"+
+        "Gen Z = Smartphones and Social Media<br><br>"+
+        "LET Quick Recall<br>"+
+        "Generation X = 1965–1980<br>"+
+        "Tandaan: X = Computers + Cable TV<br><br>"+
+        "Kapag nakita ang personal computers at cable television sa LET exam, automatic na i-connect sa Generation X."
+    },
+
+     {
+        question: "Which Industrial Revolution introduced steam power and mechanized production?",
+        choices: [
+            "First Industrial Revolution",
+            "Second Industrial Revolution",
+            "Third Industrial Revolution",
+            "Fourth Industrial Revolution"
+        ],
+        answer: "First Industrial Revolution",
+        rationale: "Ang First Industrial Revolution ay nagsimula noong late 18th century (approximately 1760) sa Great Britain.<br><br>"+
+        "Ito ang panahon kung kailan ipinakilala ang steam power and mechanized production, na nagbago sa paraan ng paggawa ng mga produkto.<br><br>"+
+        "Bago ang Industrial Revolution, karamihan sa produksyon ay ginagawa manually gamit ang human labor at hand tools.<br><br>"+
+        "Sa pagdating ng steam engine, naging posible ang paggamit ng machines sa factories upang mapabilis at maparami ang production.<br><br>"+
+        "Important Developments during the First Industrial Revolution:<br>"+
+        "Steam Engine – Nagbigay ng power sa mga makina.<br>"+
+        "Mechanized Production – Paggamit ng machines sa manufacturing.<br>"+
+        "Textile Industry – Paggamit ng machines sa paggawa ng tela.<br>"+
+        "Railways – Pinaunlad ang transportation.<br>"+
+        "Factory System – Pag-usbong ng malalaking pabrika.<br><br>"+
+        "Explanation of Choices<br>"+
+        "A. First Industrial Revolution – CORRECT ANSWER. Ipinakilala ang steam power, mechanized production, at factory system. Nagsimula ito noong late 18th century.<br>"+
+        "B. Second Industrial Revolution – Nagsimula noong late 19th century. Nakilala ito sa paggamit ng electricity, steel production, petroleum, at mass production.<br>"+
+        "C. Third Industrial Revolution – Kilala bilang Digital Revolution. Nakatuon ito sa computers, electronics, automation, at information technology.<br>"+
+        "D. Fourth Industrial Revolution – Kilala sa advanced technologies tulad ng Artificial Intelligence (AI), robotics, Internet of Things (IoT), at smart systems.",
+        
+        keywords: "<br>First Industrial Revolution – Steam Power<br>"+
+        "Mechanized Production – First Industrial Revolution<br>"+
+        "Steam Engine – James Watt<br>"+
+        "Factory System – First Industrial Revolution<br>"+
+        "Second Industrial Revolution – Electricity and Mass Production<br>"+
+        "Third Industrial Revolution – Computers and Digital Technology<br>"+
+        "Fourth Industrial Revolution – AI, Robotics, and IoT<br>"+
+        "Digital Revolution – Third Industrial Revolution<br>"+
+        "Industry 4.0 – Fourth Industrial Revolution",
+        
+        tip: "<br>Kapag nakita ang keywords na ito, i-connect agad sa corresponding Industrial Revolution:<br>"+
+        "1. First Industrial Revolution – Steam Engine + Mechanization<br>"+
+        "2. Second Industrial Revolution – Electricity + Steel + Mass Production<br>"+
+        "3. Third Industrial Revolution – Computers + Electronics + Automation<br>"+
+        "4. Fourth Industrial Revolution – AI + Robotics + Internet of Things<br><br>"+
+        "Exam Strategy:<br><br>"+
+        "Tandaan ang progression ng technology:<br>"+
+        "First = Steam<br>"+
+        "Second = Electricity<br>"+
+        "Third = Computers<br>"+
+        "Fourth = Artificial Intelligence<br><br>"+
+        "Madalas gamitin sa exam ang technological inventions bilang clues upang matukoy kung anong Industrial Revolution ang tinutukoy.<br><br>"+
+        "Memory Trick:<br>"+
+        "4 Industrial Revolutions<br>"+
+        "1 STEAM<br>"+
+        "First Industrial Revolution<br>"+
+        "Machines<br>"+
+        "2 ELECTRICITY<br>"+
+        "Second Industrial Revolution<br>"+
+        "Mass Production<br>"+
+        "3 COMPUTERS<br>"+
+        "Third Industrial Revolution<br>"+
+        "Digital<br>"+
+        "4 AI AND ROBOTICS<br>"+
+        "Fourth Industrial Revolution<br>"+
+        "Smart Tech<br><br>"+
+        "LET EXAM TIP: Kapag nabasa mo ang Steam Power, Steam Engine, o Mechanized Production, automatic na i-connect sa FIRST INDUSTRIAL REVOLUTION."
+    },
+
+    {
+        question: "Which type of advertising emphasizes honesty and openness about the truth of the product being promoted?",
+        choices: [
+            "Superlative advertising",
+            "Power in advertising",
+            "Truth in advertising",
+            "Persuasive advertising"
+        ],
+        answer: "Truth in advertising",
+        rationale: "Ang Truth in Advertising ay isang uri ng advertising na nagbibigay-diin sa honesty, transparency, and accuracy tungkol sa produktong ipinopromote.<br><br>"+
+        "Ibig sabihin, kailangang totoo, malinaw, at hindi misleading ang mga claims na sinasabi ng advertiser tungkol sa produkto o serbisyo.<br><br>"+
+        "Hindi dapat nagbibigay ng false information, exaggerated claims, o maling pangako upang mahikayat ang consumers na bumili.<br><br>"+
+        "Example:<br><br>"+
+        "Kung ang isang company ay nag-a-advertise ng vitamins, dapat totoo at may sapat na batayan ang health benefits na ipinapangako nito. Hindi maaaring mag-claim na nakagagamot ito ng lahat ng sakit kung walang scientific evidence.<br><br>"+
+        "Explanation of Choices<br>"+
+        "A. Superlative Advertising – Gumagamit ng words tulad ng 'best,' 'greatest,''number one,' at 'the most effective' upang ipakita na ang produkto ay superior kaysa sa iba.<br>"+
+        "B. Power in Advertising – Tumutukoy sa paggamit ng advertising upang maimpluwensiyahan ang consumers at ang kanilang purchasing decisions sa pamamagitan ng persuasive messages.<br>"+
+        "C. Truth in Advertising – CORRECT ANSWER. Binibigyang-diin ang pagiging honest, truthful, transparent, at accurate sa lahat ng information tungkol sa produkto.<br>"+
+        "D. Persuasive Advertising – Layunin nitong hikayatin o kumbinsihin ang consumers na bumili ng produkto o gumamit ng serbisyo.",
+        
+        keywords: "<br>Truth in Advertising – Honesty and Transparency<br>"+
+        "Honesty – Pagiging tapat<br>"+
+        "Transparency – Pagiging bukas sa impormasyon<br>"+
+        "Accuracy – Tamang impormasyon<br>"+
+        "False Claims – Maling pahayag tungkol sa produkto<br>"+
+        "Misleading Advertisement – Advertisement na nagbibigay ng maling impression<br>"+
+        "Superlative Advertising – Best, Greatest, Number One<br>"+
+        "Persuasive Advertising – Convincing consumers to buy",
+        
+        tip: "<br>Kapag nakita ang mga sumusunod na keywords, tandaan ang corresponding advertising type:<br>"+
+        "Honesty + Transparency = Truth in Advertising<br>"+
+        "Best + Greatest + Number One = Superlative Advertising<br>"+
+        "Convince + Influence + Persuade = Persuasive Advertising<br>"+
+        "Product superiority claims = Superlative Advertising<br><br>"+
+        "Exam Strategy:<br>"+
+        "Basahin nang mabuti ang main idea ng question.<br>"+
+        "Kung ang tanong ay nagbibigay-diin sa pagiging honest, truthful, at open tungkol sa product information, piliin ang Truth in Advertising.<br>"+
+        "Huwag malito sa Persuasive Advertising dahil magkaiba ang kanilang purpose:<br>"+
+        "Truth in Advertising = Maging tapat sa consumers.<br>"+
+        "Persuasive Advertising = Hikayatin ang consumers na bumili.<br><br>"+
+        "Memory Trick:<br>"+
+        "Advertising Memory Guide<br>"+
+        "TRUTH = Tapat<br>"+
+        "SUPERLATIVE = Pinakamagaling<br>"+
+        "PERSUASIVE = Panghihikayat<br>"+
+        "POWER = Impluwensiya<br><br>"+
+        "LET Quick Recall<br>"+
+        "Kapag nakita ang keywords na Honesty, Openness, Transparency, and Accurate Product Information, automatic na i-connect sa:<br>"+
+        "TRUTH IN ADVERTISING"
+    },
+
+    {
+        question: "What was the first Philippine-owned and designed microsatellite launched into space?",
+        choices: [
+            "Diwata-1",
+            "Diwata-2",
+            "Maya-1",
+            "Agila-1"
+        ],
+        answer: "Diwata-1",
+        rationale: "Ang Diwata-1 ang kauna-unahang Philippine-owned and designed microsatellite na inilunsad sa kalawakan noong April 27, 2016.<br><br>"+
+        "Ito ay bahagi ng Philippine Scientific Earth Observation Microsatellite (PHL-Microsat) Program, na naglalayong paunlarin ang kakayahan ng Pilipinas sa paggamit ng satellite technology para sa scientific research at monitoring ng ating bansa.<br><br>"+
+        "Binuo ang Diwata-1 sa tulong ng Filipino engineers and scientists kasama ang Japanese universities.<br><br>"+
+        "Main Purpose of Diwata-1:<br>"+
+        "Earth Observation – Pagmamasid sa kalagayan ng mundo.<br>"+
+        "Weather Monitoring – Pagtulong sa pag-aaral ng weather patterns.<br>"+
+        "Disaster Monitoring – Pagsubaybay sa epekto ng natural disasters.<br>"+
+        "Agriculture – Pag-monitor ng agricultural resources.<br>"+
+        "Environmental Monitoring – Pag-aaral sa environmental changes.<br>"+
+        "Explanation of Choices<br>"+
+        "A. Diwata-1 – CORRECT ANSWER. Ito ang unang Philippine-owned and designed microsatellite na inilunsad noong April 27, 2016.<br>"+
+        "B. Diwata-2 – Ikalawang microsatellite ng Pilipinas na inilunsad noong October 29, 2018. Nagkaroon ito ng amateur radio communication capabilities.<br>"+
+        "C. Maya-1 – Kauna-unahang Philippine-built CubeSat na inilunsad noong August 2018. Mas maliit ito kaysa Diwata satellites.<br>"+
+        "D. Agila-1 – Hindi ito ang pangalan ng unang Philippine-owned and designed microsatellite.",
+        
+        keywords: "<br>Diwata-1 – First Philippine Microsatellite<br>"+
+        "April 27, 2016 – Launch date of Diwata-1<br>"+
+        "Diwata-2 – Second Philippine Microsatellite<br>"+
+        "October 29, 2018 – Launch date of Diwata-2<br>"+
+        "Maya-1 – First Philippine-built CubeSat<br>"+
+        "PHL-Microsat Program – Philippine Microsatellite Program<br>"+
+        "Earth Observation – Main function of Diwata satellites<br>"+
+        "Filipino Engineers and Scientists – Development of Philippine satellites",
+        
+        tip: "<br>Kapag nakita ang mga sumusunod na keywords, tandaan ang corresponding satellite:<br>"+
+        "First Philippine Microsatellite = Diwata-1<br>"+
+        "Second Philippine Microsatellite = Diwata-2<br>"+
+        "First Philippine-built CubeSat = Maya-1<br>"+
+        "Earth Observation = Diwata satellites<br>"+
+        "CubeSat = Maya series<br><br>"+
+        "Exam Strategy:<br>"+
+        "Huwag pagpalitin ang Diwata-1 at Maya-1.<br><br>"+
+        "Pareho silang Philippine space technology projects, pero magkaiba ang kanilang classification:<br>"+
+        "Diwata-1 = Microsatellite<br>"+
+        "Maya-1 = CubeSat<br><br>"+
+        "Memory Trick:<br>"+
+        "PHILIPPINE SATELLITE MEMORY GUIDE<br>"+
+        "DIWATA-1 = FIRST<br>"+
+        "DIWATA-2 = SECOND<br>"+
+        "MAYA-1 = FIRST PHILIPPINE-BUILT CUBESAT<br><br>"+
+        "LET Quick Recall<br>"+
+        "Kapag ang tanong ay First Philippine-owned and designed microsatellite, automatic na:<br>"+
+        "DIWATA-1.<br><br>"+
+        "LET Exam Reminder: Tandaan ang distinction ng microsatellite at CubeSat dahil maaaring gamitin ang dalawang terms na ito bilang confusing choices sa Science, Technology, and Society (STS) questions."
+    },
+
+    {
+        question: "What type of architecture emphasizes environmentally sustainable design and efficient use of resources?",
+        choices: [
+            "Gothic architecture",
+            "Classical architecture",
+            "Green architecture",
+            "Modernist architecture"
+        ],
+        answer: "Green architecture",
+        rationale: "Ang Green Architecture ay isang uri ng architectural design na nagbibigay-diin sa environmental sustainability, energy efficiency, and responsible use of natural resources.<br><br>"+
+        "Layunin nito na makagawa ng mga buildings na environmentally friendly, matipid sa energy, at may kaunting negative impact sa kalikasan.<br><br>"+
+        "Tinatawag din itong Sustainable Architecture dahil isinasaalang-alang nito ang environmental impact ng isang building mula construction hanggang sa aktuwal na paggamit nito.<br><br>"+
+        "Characteristics of Green Architecture:<br>"+
+        "Energy Efficiency – Pagtitipid sa paggamit ng electricity.<br>"+
+        "Water Conservation – Pagtitipid at tamang paggamit ng tubig.<br>"+
+        "Natural Lighting – Paggamit ng natural sunlight.<br>"+
+        "Natural Ventilation – Pagpapasok ng sariwang hangin.<br>"+
+        "Renewable Energy – Paggamit ng solar energy at iba pang renewable sources.<br>"+
+        "Eco-friendly Materials – Paggamit ng recycled at sustainable construction materials.<br>"+
+        "Waste Reduction – Pagbabawas ng construction waste.<br>"+
+        "Example:<br><br>"+
+        "Ang isang building na may solar panels, rainwater harvesting system, natural ventilation, at energy-efficient lighting ay halimbawa ng Green Architecture.<br>"+
+        "Explanation of Choices<br>"+
+        "A. Gothic Architecture – Isang architectural style na umusbong noong Middle Ages sa Europe. Kilala ito sa pointed arches, ribbed vaults, stained glass windows, at mataas na structures tulad ng cathedrals.<br>"+
+        "B. Classical Architecture – Hango sa architectural designs ng Ancient Greece and Rome. Kilala sa columns, symmetry, proportion, at balance.<br>"+
+        "C. Green Architecture – CORRECT ANSWER. Nakatuon sa environmentally sustainable design, energy efficiency, conservation of natural resources, at environmental protection.<br>"+
+        "D. Modernist Architecture – Isang architectural movement na nagbibigay-diin sa simplicity, functionality, clean lines, at paggamit ng modern materials tulad ng glass, steel, at concrete.",
+        
+        keywords: "<br>Green Architecture – Environmentally Sustainable Design<br>"+
+        "Sustainable Architecture – Environment-friendly buildings<br>"+
+        "Energy Efficiency – Efficient energy consumption<br>"+
+        "Water Conservation – Saving water<br>"+
+        "Renewable Energy – Solar and wind energy<br>"+
+        "Eco-friendly Materials – Sustainable construction materials<br>"+
+        "Gothic Architecture – Pointed Arches and Cathedrals<br>"+
+        "Classical Architecture – Greek and Roman Designs<br>"+
+        "Modernist Architecture – Simplicity and Functionality",
+        
+        tip: "<br>Kapag nakita ang mga sumusunod na keywords, tandaan ang corresponding architectural style:<br>"+
+        "Environmentally Friendly + Sustainability = Green Architecture<br>"+
+        "Energy Efficiency + Natural Resources = Green Architecture<br>"+
+        "Pointed Arches + Stained Glass = Gothic Architecture<br>"+
+        "Columns + Symmetry + Proportion = Classical Architecture<br>"+
+        "Simplicity + Functionality + Clean Lines = Modernist Architecture<br><br>"+
+        "Exam Strategy:<br>"+
+        "Hanapin ang main focus ng architectural design.<br>"+
+        "Kung ang question ay tungkol sa environmental protection, efficient use of resources, energy conservation, at sustainable building design, piliin ang Green Architecture.<br>"+
+        "Huwag malito sa Modernist Architecture dahil kahit gumagamit ito ng modern materials at functional designs, hindi sustainability ang pangunahing defining characteristic nito.<br><br>"+
+        "Memory Trick:<br>"+
+        "ARCHITECTURE MEMORY GUIDE<br>"+
+        "GREEN = NATURE<br>"+
+        "Green Architecture<br>"+
+        "Environment + Sustainability + Energy Saving<br>"+
+        "GOTHIC = POINTED<br>"+
+        "Gothic Architecture<br>"+
+        "Pointed Arches + Cathedrals<br>"+
+        "CLASSICAL = COLUMNS<br>"+
+        "Classical Architecture<br>"+
+        "Greek + Roman + Symmetry<br>"+
+        "MODERNIST = SIMPLE<br>"+
+        "Modernist Architecture<br>"+
+        "Minimalism + Functionality<br><br>"+
+        "LET Quick Recall<br>"+
+        "Kapag nakita ang keywords na Environmentally Sustainable Design at Efficient Use of Resources, automatic na i-connect sa:<br>"+
+        "GREEN ARCHITECTURE"
+    },
+
+    {
+        question: "Which traditional Filipino shadow play uses cardboard figures manipulated behind a backlit screen to create moving silhouettes?",
+        choices: [
+            "Duplo",
+            "Bukanegan",
+            "Zarzuela",
+            "Carillo"
+        ],
+        answer: "Carillo",
+        rationale: "Ang Carillo (Karilyo) ay isang traditional Filipino shadow play na gumagamit ng mga cardboard figures o cut-out figures na minamanipula sa likod ng isang screen na may ilaw sa likuran (backlit screen).<br><br>"+
+        "Dahil sa liwanag na tumatama sa mga figures, nagkakaroon ng moving silhouettes o anino sa screen na nakikita ng audience.<br><br>"+
+        "Ang palabas na ito ay karaniwang nagkukuwento gamit ang mga gumagalaw na anino, na sinasabayan ng narration, dialogue, at sound effects.<br><br>"+
+        "Characteristics of Carillo:<br>"+
+        "Shadow Puppetry – Paggamit ng mga anino bilang pangunahing visual presentation.<br>"+
+        "Cardboard Figures – Mga ginupit na larawan o figures na ginagamit bilang puppets.<br>"+
+        "Backlit Screen – Screen na may ilaw sa likuran.<br>"+
+        "Moving Silhouettes – Mga gumagalaw na anino ng characters.<br>"+
+        "Storytelling – Pagkukuwento gamit ang shadow figures.<br>"+
+        "Explanation of Choices<br>"+
+        "A. Duplo – Isang traditional Filipino poetic debate o verbal jousting na karaniwang isinasagawa sa lamay. Gumagamit ito ng mga taludtod at matatalinghagang pananalita.<br>"+
+        "B. Bukanegan – Isang traditional Ilocano literary debate na gumagamit ng poetic argumentation at pagpapalitan ng katuwiran sa pamamagitan ng panitikan.<br>"+
+        "C. Zarzuela – Isang theatrical performance na pinagsasama ang drama, music, singing, at dialogue. Kilala rin ito bilang musical theater.<br>"+
+        "D. Carillo – CORRECT ANSWER. Isang traditional Filipino shadow play na gumagamit ng cardboard figures sa likod ng backlit screen upang makabuo ng moving silhouettes.",
+        
+        keywords: "<br>Carillo / Karilyo – Filipino Shadow Play<br>"+
+        "Shadow Puppetry – Theater using shadows<br>"+
+        "Cardboard Figures – Cut-out puppets<br>"+
+        "Backlit Screen – Screen illuminated from behind<br>"+
+        "Moving Silhouettes – Gumagalaw na mga anino<br>"+
+        "Duplo – Poetic Debate<br>"+
+        "Bukanegan – Ilocano Literary Debate<br>"+
+        "Zarzuela – Musical Theater",
+        
+        tip: "<br>Kapag nakita ang mga sumusunod na keywords, tandaan ang corresponding traditional Filipino literary or theatrical form:<br>"+
+        "Shadow Play + Cardboard Figures = Carillo<br>"+
+        "Poetic Debate + Wake = Duplo<br>"+
+        "Ilocano Literary Debate = Bukanegan<br>"+
+        "Drama + Music + Singing = Zarzuela<br><br>"+
+        "Exam Strategy:<br>"+
+        "I-focus ang attention sa words na shadow play, cardboard figures, at backlit screen.<br><br>"+
+        "Ang mga ito ay specific characteristics ng Carillo.<br>"+
+        "Huwag malito sa Zarzuela dahil pareho silang theatrical presentations, pero ang Zarzuela ay musical drama samantalang ang Carillo ay shadow puppetry.<br><br>"+
+        "Memory Trick:<br>"+
+        "FILIPINO THEATER MEMORY GUIDE<br>"+
+        "CARILLO = SHADOW<br>"+
+        "Cardboard Figures + Light + Silhouettes<br>"+
+        "DUPLO = DEBATE<br>"+
+        "Poetic Debate + Wake<br>"+
+        "BUKANEGAN = ILOCANO<br>"+
+        "Ilocano Literary Debate<br>"+
+        "ZARZUELA = MUSIC<br>"+
+        "Drama + Singing + Music<br><br>"+
+        "LET Quick Recall<br>"+
+        "Kapag nakita ang keywords na Cardboard Figures, Backlit Screen, at Moving Shadows, automatic na i-connect sa:<br>"+
+        "CARILLO<br><br>"+
+        "LET Exam Reminder: Tandaan ang pagkakaiba ng mga traditional Filipino theatrical forms at literary performances. Madalas na ginagamit ang kanilang unique characteristics bilang clues sa multiple-choice questions."
+    },
+
+    {
+        question: "Who was the second saint canonized from the Philippines?",
+        choices: [
+            "San Lorenzo Ruiz",
+            "San Pedro Calungsod",
+            "San Pedro Bautista",
+            "San Diego de Alcala"
+        ],
+        answer: "San Pedro Calungsod",
+        rationale: "Si San Pedro Calungsod ang ikalawang santo mula sa Pilipinas na na-canonize ng Simbahang Katolika.<br><br>"+
+        "Siya ay isang young Filipino missionary at catechist mula sa Visayas na tumulong sa pagpapalaganap ng Kristiyanismo sa Mariana Islands (Guam).<br><br>"+
+        "Na-canonize siya ni Pope Benedict XVI noong October 21, 2012 sa Vatican.<br><br>"+
+        "Bago siya, si San Lorenzo Ruiz ang kauna-unahang Filipino saint na na-canonize noong October 18, 1987 ni Pope John Paul II.<br><br>"+
+        "Important Facts about San Pedro Calungsod:<br>"+
+        "Full Name – Pedro Calungsod<br>"+
+        "Birthplace – Visayas, Philippines<br>"+
+        "Profession – Missionary and Catechist<br>"+
+        "Mission – Mariana Islands (Guam)<br>"+
+        "Canonization Date – October 21, 2012<br>"+
+        "Pope – Benedict XVI<br>"+
+        "Feast Day – April 2<br><br>"+
+        "Explanation of Choices<br>"+
+        "A. San Lorenzo Ruiz – CORRECT historical distinction: Siya ang unang Filipino saint na na-canonize noong 1987. Kilala siya bilang patron saint of Filipino youth and overseas Filipino workers.<br>"+
+        "B. San Pedro Calungsod – CORRECT ANSWER. Siya ang ikalawang Filipino saint na na-canonize noong October 21, 2012. Isa siyang missionary at catechist na namatay dahil sa kanyang pananampalataya sa Guam.<br>"+
+        "C. San Pedro Bautista – Isang Spanish Franciscan missionary na naglingkod sa Pilipinas at Japan. Isa siya sa mga martir ng Japan, ngunit hindi siya ang ikalawang Filipino saint.<br>"+
+        "D. San Diego de Alcala – Isang Spanish Franciscan lay brother na kilala sa kanyang kababaang-loob at debosyon sa Diyos. Hindi siya ang ikalawang Filipino saint.",
+        
+        keywords: "<br>First Filipino Saint – San Lorenzo Ruiz<br>"+
+        "Second Filipino Saint – San Pedro Calungsod<br>"+
+        "1987 Canonization – San Lorenzo Ruiz<br>"+
+        "2012 Canonization – San Pedro Calungsod<br>"+
+        "Pope Benedict XVI – Canonized Pedro Calungsod<br>"+
+        "Pope John Paul II – Canonized Lorenzo Ruiz<br>"+
+        "Guam / Mariana Islands – San Pedro Calungsod<br>"+
+        "Missionary and Catechist – San Pedro Calungsod<br>"+
+        "First Filipino Martyr-Saint – San Lorenzo Ruiz",
+        
+        tip: "<br>Kapag nakita ang mga sumusunod na keywords, tandaan ang corresponding saint:<br>"+
+        "First Filipino Saint = San Lorenzo Ruiz<br>"+
+        "Second Filipino Saint = San Pedro Calungsod<br>"+
+        "Canonized in 1987 = San Lorenzo Ruiz<br>"+
+        "Canonized in 2012 = San Pedro Calungsod<br>"+
+        "Missionary in Guam = San Pedro Calungsod<br>"+
+        "Filipino Martyr in Japan = San Lorenzo Ruiz<br><br>"+
+        "Exam Strategy:<br>"+
+        "Huwag pagpalitin ang dalawang Filipino saints.<br>"+
+        "Ang pinakamahalagang tandaan ay ang kanilang order of canonization:<br>"+
+        "1. San Lorenzo Ruiz – First Filipino Saint.<br>"+
+        "2. San Pedro Calungsod – Second Filipino Saint.<br><br>"+
+        "Memory Trick:<br>"+
+        "FILIPINO SAINTS MEMORY GUIDE<br>"+
+        "LORENZO = FIRST (1987)<br>"+
+        "First Filipino Saint<br>"+
+        "CALUNGSOD = SECOND (2012)<br>"+
+        "Second Filipino Saint<br>"+
+        "CALUNGSOD = GUAM<br>"+
+        "Missionary and Catechist<br><br>"+
+        "LET Quick Recall<br>"+
+        "Kapag nakita ang keywords na Second Filipino Saint, Guam, Missionary, at 2012, automatic na i-connect sa:<br><br>"+
+        "SAN PEDRO CALUNGSOD<br><br>"+
+        "LET Exam Reminder: Tandaan ang sequence ng Filipino saints at ang kanilang canonization dates. Madalas gamitin ang FIRST, SECOND, at YEAR bilang clues sa Philippine History and Culture questions."
+    },
+
+    {
+        question: "When did President Rodrigo Duterte declare Martial Law in Mindanao?",
+        choices: [
+            "May 23, 2017",
+            "June 23, 2017",
+            "July 23, 2017",
+            "August 23, 2017"
+        ],
+        answer: "May 23, 2017",
+        rationale: "Idineklara ni President Rodrigo Roa Duterte ang Martial Law sa buong Mindanao noong May 23, 2017, matapos ang pagsiklab ng kaguluhan sa Marawi City na kinasangkutan ng ISIS-inspired Maute Group.<br><br>"+
+        "Ang deklarasyon ay ginawa sa ilalim ng Proclamation No. 216, s. 2017, alinsunod sa 1987 Philippine Constitution.<br><br>"+
+        "Layunin ng deklarasyon na mapanatili ang peace and order, maprotektahan ang mga mamamayan, at matugunan ang banta sa seguridad sa Mindanao.<br><br>"+
+        "Important Facts:<br>"+
+        "President – Rodrigo Roa Duterte<br>"+
+        "Date Declared – May 23, 2017<br>"+
+        "Location Covered – Entire Mindanao<br>"+
+        "Proclamation – Proclamation No. 216<br>"+
+        "Main Event – Marawi Siege<br>"+
+        "Armed Group – Maute Group<br>"+
+        "Duration – 60 days initially<br>"+
+        "Extension – Extended by Congress until December 31, 2019<br><br>"+
+        "Explanation of Choices<br>"+
+        "A. May 23, 2017 – CORRECT ANSWER. Ito ang petsa kung kailan idineklara ni President Duterte ang Martial Law sa buong Mindanao dahil sa Marawi crisis.<br>"+
+        "B. June 23, 2017 – Maling petsa. Isang buwan na ang nakalipas mula nang ideklara ang Martial Law.<br>"+
+        "C. July 23, 2017 – Maling petsa. Hindi ito ang original declaration date ng Martial Law sa Mindanao.<br>"+
+        "D. August 23, 2017 – Maling petsa. Tatlong buwan na ang nakalipas mula nang ideklara ang Martial Law.",
+        
+        keywords: "<br>May 23, 2017 – Martial Law in Mindanao<br>"+
+        "Rodrigo Duterte – President who declared Martial Law<br>"+
+        "Proclamation No. 216 – Martial Law Declaration<br>"+
+        "Marawi Siege – Reason for the declaration<br>"+
+        "Maute Group – Armed group involved in the Marawi crisis<br>"+
+        "60 Days – Initial duration<br>"+
+        "December 31, 2019 – End of extended Martial Law<br>"+
+        "Mindanao – Area covered by the declaration",
+        
+        tip: "<br>Kapag nakita ang mga sumusunod na keywords, tandaan ang corresponding information:<br>"+
+        "Martial Law in Mindanao = May 23, 2017<br>"+
+        "President during Marawi Siege = Rodrigo Duterte<br>"+
+        "Proclamation No. 216 = Martial Law in Mindanao<br>"+
+        "Marawi Crisis = 2017<br>"+
+        "Initial Duration = 60 days<br>"+
+        "Congressional Extension = Until December 31, 2019<br>"+
+        "Exam Strategy:<br>"+
+        "I-connect ang tatlong importanteng keywords:<br>"+
+        "1. Duterte<br>"+
+        "2. Marawi Siege<br>"+
+        "3. May 23, 2017<br><br>"+
+        "Kapag magkakasama ang mga ito sa tanong, Martial Law declaration in Mindanao ang tinutukoy.<br><br>"+
+        "Memory Trick:<br>"+
+        "PHILIPPINE HISTORY MEMORY GUIDE<br>"+
+        "DUTERTE = PRESIDENT<br>"+
+        "MARAWI = CRISIS<br>"+
+        "PROCLAMATION 216 = MARTIAL LAW<br>"+
+        "MAY 23, 2017 = DECLARATION DATE<br><br>"+
+        "LET Quick Recall<br>"+
+        "Tandaan: 5-23-17<br>"+
+        "May 23, 2017 = Martial Law in Mindanao.<br>"+
+        "Kapag tinanong kung kailan nagdeklara ng Martial Law si President Duterte sa Mindanao, ang sagot ay:<br>"+
+        "MAY 23, 2017.<br><br>"+
+        "LET Exam Reminder: Huwag pagpalitin ang declaration date at extension date. Ang original declaration ay May 23, 2017, samantalang ang extension ay umabot hanggang December 31, 2019."
+    },
+
+    {
+        question: "Which Philippine environmental law requires the use of pollution-control devices and prohibits the use of incinerators that emit harmful pollutants?",
+        choices: [
+            "Clean Water Act",
+            "Clean Air Act",
+            "Ecological Solid Waste Management Act",
+            "Philippine Environmental Code"
+        ],
+        answer: "Clean Air Act",
+        rationale: "Ang Philippine Clean Air Act of 1999 (RA 8749) ay batas na naglalayong maprotektahan ang kalidad ng hangin at maiwasan ang air pollution sa Pilipinas.<br><br>"+
+        "Inaatasan nito ang paggamit ng pollution-control devices upang mabawasan ang mapanganib na emissions.<br><br>"+
+        "Ipinagbabawal din nito ang incineration na naglalabas ng poisonous and toxic fumes.<br>"+
+        "Explanation of Choices<br>"+
+        "A. Clean Water Act (RA 9275) – Tumutukoy sa pagprotekta sa mga anyong-tubig laban sa polusyon.<br>"+
+        "B. Clean Air Act (RA 8749) – CORRECT. Tumutukoy sa pagkontrol ng air pollution at harmful emissions.<br>"+
+        "C. Ecological Solid Waste Management Act (RA 9003) – Tumutukoy sa wastong segregation, recycling, at disposal ng solid waste.<br>"+
+        "D. Philippine Environmental Code (PD 1152) – Nagbibigay ng pangkalahatang balangkas para sa environmental management.",
+        
+        keywords: "<br>Keyword  Answer<br>"+
+        "Clean Air Act   RA 8749<br>"+
+        "Clean Water Act RA 9275<br>"+
+        "Solid Waste Management  RA 9003<br>"+
+        "Environmental Code  PD 1152<br>"+
+        "Air Pollution   Clean Air Act<br>"+
+        "Harmful Emissions   RA 8749",
+        
+        tip: "<br>AIR = RA 8749<br>"+
+        "WATER = RA 9275<br>"+
+        "WASTE = RA 9003<br>"+
+        "ENVIRONMENT = PD 1152<br><br>"+
+        "QUICK RECALL<br>"+
+        "Kapag nakita ang keywords na pollution-control devices, air pollution, harmful emissions, at incinerators, tandaan:<br>"+
+        "RA 8749<br>"+
+        "Philippine Clean Air Act of 1999"
+    },
+
+    {
+        question: "Which set correctly identifies the three pillars of the Association of Southeast Asian Nations?",
+        choices: [
+            "Political-Security, Economic, and Socio-Cultural",
+            "Political, Military, and Educational",
+            "Economic, Environmental, and Technological",
+            "Cultural, Military, and Financial"
+        ],
+        answer: "Political-Security, Economic, and Socio-Cultural",
+        rationale: "Ang ASEAN (Association of Southeast Asian Nations) ay may tatlong pangunahing pillars na nagsisilbing pundasyon ng regional cooperation at integration ng mga bansang kasapi nito.<br><br>"+
+        "Ang tatlong pillars ay:<br>"+
+        "1. ASEAN Political-Security Community (APSC) – Naglalayong mapanatili ang kapayapaan, seguridad, stability, at political cooperation sa Southeast Asia.<br>"+
+        "2. ASEAN Economic Community (AEC) – Nagtataguyod ng economic integration, trade, investment, at mas malayang daloy ng produkto at serbisyo.<br>"+
+        "3. ASEAN Socio-Cultural Community (ASCC) – Nakatuon sa edukasyon, kultura, kalusugan, social welfare, at pagkakaisa ng mga mamamayan.<br><br>"+
+        "Explanation of Choices<br>"+
+        "A. Political-Security, Economic, and Socio-Cultural – CORRECT. Ito ang tatlong opisyal na pillars ng ASEAN.<br>"+
+        "B. Political, Military, and Educational – Hindi ito ang opisyal na tatlong pillars.<br>"+
+        "C. Economic, Environmental, and Technological – Hindi ito ang opisyal na tatlong pillars.<br>"+
+        "D. Cultural, Military, and Financial – Hindi ito ang opisyal na tatlong pillars.",
+        
+        keywords: "<br>Keyword  Meaning<br>"+
+        "APSC    Political-Security<br>"+
+        "AEC Economic<br>"+
+        "ASCC    Socio-Cultural<br>"+
+        "ASEAN   Association of Southeast Asian Nations<br>"+
+        "Regional Integration    Cooperation among Southeast Asian countries",
+        
+        tip: "<br>Tandaan ang P-E-S:<br>"+
+        "P – Political-Security<br>"+
+        "E – Economic<br>"+
+        "S – Socio-Cultural<br><br>"+
+        "LET QUICK RECALL<br>"+
+        "Question: What are the three pillars of ASEAN?<br>"+
+        "P – E – S<br>"+
+        "Political-Security, Economic, Socio-Cultural.<br><br>"+
+        "Exam Tip: Kapag nakita mo ang ASEAN Three Pillars, tandaan agad ang P-E-S para madaling maalala sa LET General Education."
+    },
+
+    {
+        question: "Which natural landmark forms part of the boundary between Canada and the United States?",
+        choices: [
+            "Iguazu Falls",
+            "Victoria Falls",
+            "Angel Falls",
+            "Niagara Falls"
+        ],
+        answer: "Niagara Falls",
+        rationale: "Ang Niagara Falls ay isang famous group of waterfalls na matatagpuan sa Niagara River, sa pagitan ng Ontario, Canada at New York, United States.<br><br>"+
+        "Bahagi ito ng natural boundary ng dalawang bansa at isa sa mga kilalang tourist attractions sa North America.<br><br>"+
+        "Explanation of Choices<br>"+
+        "A. Iguazu Falls – Matatagpuan sa pagitan ng Argentina at Brazil.<br>"+
+        "B. Victoria Falls – Matatagpuan sa pagitan ng Zambia at Zimbabwe.<br>"+
+        "C. Angel Falls – Matatagpuan sa Venezuela.<br>"+
+        "D. Niagara Falls – CORRECT. Matatagpuan sa pagitan ng Canada at United States.",
+        
+        keywords: "<br>Natural Landmark Location<br>"+
+        "Niagara Falls   Canada – USA<br>"+
+        "Iguazu Falls    Argentina – Brazil<br>"+
+        "Victoria Falls  Zambia – Zimbabwe<br>"+
+        "Angel Falls Venezuela",
+        
+        tip: "<br>Niagara = Canada and USA<br>"+
+        "Iguazu = Argentina and Brazil<br>"+
+        "Victoria = Zambia and Zimbabwe<br>"+
+        "Angel = Venezuela<br>"+
+        "LET QUICK RECALL<br>"+
+        "Question: What waterfall is located along the Canada–USA border?<br>"+
+        "NIAGARA FALLS<br><br>"+
+        "Exam Tip: I-memorize ang pangalan ng waterfalls at ang mga bansang kinaroroonan ng mga ito. Madalas itong gamitin sa Geography questions sa LET General Education."
+    },
+
+    {
+        question: "Who granted Jose Rizal permission to go to Cuba to serve as a physician?",
+        choices: [
+            "Gov. Gen. Eulogio Despujol",
+            "Gov. Gen. Valeriano Weyler",
+            "Gov. Gen. Ramon Blanco",
+            "Gov. Gen. Camilo de Polavieja"
+        ],
+        answer: "Gov. Gen. Ramon Blanco",
+        rationale: "Si Governor-General Ramon Blanco ang nagbigay ng pahintulot kay Dr. Jose Rizal na magpunta sa Cuba upang maglingkod bilang physician o doktor.<br><br>"+
+        "Noong 1896, nag-alok si Rizal na maglingkod bilang doktor sa Cuba upang makatulong sa mga biktima ng yellow fever epidemic.<br><br>"+
+        "Binigyan siya ni Governor-General Ramon Blanco ng pahintulot na makapunta sa Cuba. Gayunpaman, habang naglalakbay, siya ay inaresto at ibinalik sa Pilipinas.<br><br>"+
+        "Explanation of Choices<br>"+
+        "A. Eulogio Despujol – Governor-General na nagpatapon kay Rizal sa Dapitan.<br>"+
+        "B. Valeriano Weyler – Dating Governor-General ng Pilipinas bago si Ramon Blanco.<br>"+
+        "C. Ramon Blanco – CORRECT. Nagbigay ng pahintulot kay Rizal na maglingkod bilang doktor sa Cuba.<br>"+
+        "D. Camilo de Polavieja – Governor-General noong panahon ng paglilitis at pagbitay kay Rizal.",
+        
+        keywords: "<br>Governor-General Important Contribution<br>"+
+        "Eulogio Despujol    Exile of Rizal to Dapitan<br>"+
+        "Valeriano Weyler    Spanish colonial governor<br>"+
+        "Ramon Blanco    Permission for Rizal to serve in Cuba<br>"+
+        "Camilo de Polavieja Rizal's execution during his administration",
+        
+        tip: "<br>Despujol = Dapitan<br>"+
+        "Blanco = Cuba<br>"+
+        "Polavieja = Execution<br>"+
+        "LET QUICK RECALL<br>"+
+        "Question: Who allowed Rizal to serve as a physician in Cuba?<br>"+
+        "RAMON BLANCO<br>"+
+        "Exam Tip: Tandaan ang tatlong pangalan:<br>"+
+        "1. Despujol – Dapitan<br>"+
+        "2. Blanco – Cuba<br>"+
+        "3. Polavieja – Execution of Rizal<br><br>"+
+        "Mahalagang keywords ito sa LET Philippine History at Rizal subject."
+    },
+
+    {
+        question: "Which country is traditionally considered the birthplace of the waltz?",
+        choices: [
+            "France",
+            "Germany",
+            "Austria",
+            "United States"
+        ],
+        answer: "Austria",
+        rationale: "Ang Waltz ay isang ballroom dance na tradisyonal na iniuugnay sa Austria, partikular sa Vienna.<br><br>"+
+        "Naging popular ito noong 18th at 19th centuries. Kilala ang waltz sa graceful movements at 3/4 time signature, kung saan may tatlong beats bawat measure.<br><br>"+
+        "Ang sayaw na ito ay karaniwang ginagawa ng magkapareha na umiikot habang sumasabay sa musika.<br>"+
+        "Explanation of Choices<br>"+
+        "A. France – Kilala sa iba't ibang classical at ballroom dances.<br>"+
+        "B. Germany – May impluwensiya sa pag-unlad ng mga European folk dances.<br>"+
+        "C. Austria – CORRECT. Tradisyonal na itinuturing na birthplace ng waltz.<br>"+
+        "D. United States – Hindi ito ang pinagmulan ng waltz.",
+        
+        keywords: "<br>Keyword  Answer<br>"+
+        "Waltz   Austria<br>"+
+        "Famous City Vienna<br>"+
+        "Time Signature  3/4<br>"+
+        "Dance Style Ballroom Dance<br>"+
+        "Movement    Turning / Rotating<br>"+
+        "Music   Three beats per measure",
+        
+        tip: "<br>Waltz = Austria<br>"+
+        "Vienna = Waltz<br>"+
+        "3/4 = Three beats<br>"+
+        "LET QUICK RECALL<br><br>"+
+        "Question: What country is traditionally considered the birthplace of Waltz?<br>"+
+        "AUSTRIA<br>"+
+        "Exam Tip: Kapag nakita mo ang keywords na Waltz, Vienna, at 3/4 time signature, tandaan agad ang Austria."
+    },
+
+    {
+        question: "A student memorizes the names and dates of the major Philippine Presidents. What type of knowledge is demonstrated?",
+        choices: [
+            "Factual knowledge",
+            "Conceptual knowledge",
+            "Procedural knowledge",
+            "Metacognitive knowledge"
+        ],
+        answer: "Factual knowledge",
+        rationale: "Ang Factual Knowledge ay tumutukoy sa kaalaman tungkol sa mga basic facts, information, details, names, dates, events, at specific terms.<br><br>"+
+        "Sa sitwasyon, minememorya ng estudyante ang mga pangalan at petsa ng mga naging Pangulo ng Pilipinas. Ito ay factual knowledge dahil nakatuon ito sa pag-alala ng specific information.<br>"+
+        "Explanation of Choices<br>"+
+        "A. Factual Knowledge – CORRECT. Pag-alala sa names, dates, places, events, at specific information.<br>"+
+        "B. Conceptual Knowledge – Pag-unawa sa concepts, principles, theories, at relationships.<br>"+
+        "C. Procedural Knowledge – Kaalaman kung paano gawin ang isang proseso o task.<br>"+
+        "D. Metacognitive Knowledge – Kaalaman tungkol sa sariling pag-iisip at learning strategies.",
+        
+        keywords: "<br>Type of Knowledge    Keywords<br>"+
+        "Factual Names, Dates, Facts, Information<br>"+
+        "Conceptual  Concepts, Principles, Theories<br>"+
+        "Procedural  How to, Steps, Process<br>"+
+        "Metacognitive   Self-awareness, Thinking, Learning strategies",
+        
+        tip: "<br>FACTUAL = WHAT<br>"+
+        "CONCEPTUAL = WHY / RELATIONSHIP<br>"+
+        "PROCEDURAL = HOW<br>"+
+        "METACOGNITIVE = THINKING ABOUT THINKING<br><br>"+
+        "LET QUICK RECALL<br>"+
+        "Question: Memorizing names and dates of Philippine Presidents demonstrates what type of knowledge?<br>"+
+        "FACTUAL KNOWLEDGE<br><br>"+
+        "Exam Tip: Kapag nakita mo ang words na memorize, names, dates, facts, at specific information, isipin agad ang Factual Knowledge."
+    },
+
+    {
+        question: "When a person thinks that foreign products are superior while locally made products are inferior, what attitude is being demonstrated?",
+        choices: [
+            "Xenocentrism",
+            "Nationalism",
+            "Ethnocentrism",
+            "Cultural relativism"
+        ],
+        answer: "Xenocentrism",
+        rationale: "Ang Xenocentrism ay isang attitude o paniniwala na mas mataas ang kalidad, halaga, o superiority ng ibang kultura o banyagang produkto kaysa sa sariling kultura o lokal na produkto.<br><br>"+
+        "Sa sitwasyon, mas pinahahalagahan ng isang tao ang foreign products at minamaliit ang locally made products. Ito ay halimbawa ng Xenocentrism.<br>"+
+        "Explanation of Choices<br>"+
+        "A. Xenocentrism – CORRECT. Paniniwalang mas maganda o superior ang foreign culture at products kaysa sa sariling bansa.<br>"+
+        "B. Nationalism – Pagmamahal, katapatan, at pagpapahalaga sa sariling bansa.<br>"+
+        "C. Ethnocentrism – Paniniwalang ang sariling kultura ang sentro o mas nakahihigit kaysa sa ibang kultura.<br>"+
+        "D. Cultural Relativism – Pag-unawa sa isang kultura batay sa sariling konteksto at pamantayan nito.",
+        
+        keywords: "<br>Concept  Keywords<br>"+
+        "Xenocentrism    Foreign is better<br>"+
+        "Nationalism Love of country<br>"+
+        "Ethnocentrism   Own culture is superior<br>"+
+        "Cultural Relativism Understand other cultures",
+        
+        tip: "<br>XENO = Foreign<br>"+
+        "ETHNO = Own culture<br>"+
+        "NATIONALISM = Love of country<br>"+
+        "CULTURAL RELATIVISM = Respect and understand cultures<br><br>"+
+        "LET QUICK RECALL<br>"+
+        "Question: Foreign products are considered superior to local products. What is this attitude?<br>"+
+        "XENOCENTRISM<br><br>"+
+        "Exam Tip: Huwag pagpalitin ang dalawang concepts:<br>"+
+        "Xenocentrism = Foreign is better.<br>"+
+        "Ethnocentrism = Own culture is better.<br><br>"+
+        "Ito ang mahalagang distinction na dapat tandaan sa LET General Education."
+    },
+
+    {
+        question: "Who coined the term “survival of the fittest”?",
+        choices: [
+            "Charles Darwin",
+            "Herbert Spencer",
+            "Alfred Russel Wallace",
+            "Thomas Malthus"
+        ],
+        answer: "Herbert Spencer",
+        rationale: "Si Herbert Spencer, isang English philosopher at sociologist, ang unang gumamit at nagpakilala ng terminong “Survival of the Fittest” noong 1864 sa kanyang akdang Principles of Biology.<br><br>"+
+        "Ginamit niya ang terminong ito upang ilarawan ang proseso ng natural selection na ipinaliwanag ni Charles Darwin sa Theory of Evolution.<br><br>"+
+        "Mahalagang tandaan: Si Darwin ang nagpasikat at gumamit ng terminong ito sa mga sumunod na edisyon ng kanyang aklat na On the Origin of Species.<br>"+
+        "Explanation of Choices<br>"+
+        "A. Charles Darwin – Nagpaunlad ng Theory of Evolution through Natural Selection.<br>"+
+        "B. Herbert Spencer – CORRECT. Siya ang nag-coin ng term na Survival of the Fittest.<br>"+
+        "C. Alfred Russel Wallace – Co-developer ng theory of natural selection kasama ni Darwin.<br>"+
+        "D. Thomas Malthus – Kilala sa population theory at epekto ng population growth sa resources.",
+        
+        keywords: "<br>Person   Contribution<br>"+
+        "Herbert Spencer Survival of the Fittest<br>"+
+        "Charles Darwin  Theory of Evolution<br>"+
+        "Alfred Russel Wallace   Natural Selection<br>"+
+        "Thomas Malthus  Population Theory",
+        
+        tip: "<br>Spencer = Survival of the Fittest<br>"+
+        "Darwin = Evolution<br>"+
+        "Wallace = Natural Selection<br>"+
+        "Malthus = Population Growth<br>"+
+        "LET QUICK RECALL<br>"+
+        "Question: Who coined the term Survival of the Fittest?<br>"+
+        "HERBERT SPENCER<br>"+
+        "Exam Tip: Kapag nakita mo ang keyword na Survival of the Fittest, tandaan agad si Herbert Spencer, hindi si Charles Darwin."
+    },
+
+    {
+        question: "What type of novel is written primarily in the form of letters, diary entries, or other correspondence?",
+        choices: [
+            "Picaresque novel",
+            "Epistolary novel",
+            "Historical novel",
+            "Psychological novel"
+        ],
+        answer: "Epistolary novel",
+        rationale: "Ang Epistolary Novel ay isang uri ng nobela na isinusulat gamit ang mga liham (letters), diary entries, journal entries, emails, o iba pang uri ng correspondence.<br><br>"+
+        "Sa halip na karaniwang narration, ang kuwento ay inilalahad sa pamamagitan ng mga sulat o personal na tala ng mga tauhan.<br><br>"+
+        "Example: Ang mga pangyayari sa kuwento ay nalalaman ng mambabasa sa pamamagitan ng palitan ng liham ng mga pangunahing tauhan.<br>"+
+        "Explanation of Choices<br>"+
+        "A. Picaresque Novel – Nobelang tungkol sa pakikipagsapalaran ng isang tuso o mababang-uring pangunahing tauhan.<br>"+
+        "B. Epistolary Novel – CORRECT. Nobelang gumagamit ng letters, diaries, at correspondence.<br>"+
+        "C. Historical Novel – Nobelang nakabatay sa mga pangyayari sa kasaysayan.<br>"+
+        "D. Psychological Novel – Nakatuon sa kaisipan, damdamin, at panloob na tunggalian ng mga tauhan.",
+        
+        keywords: "<br>Epistolary   Letters, Diary, Correspondence<br>"+
+        "Picaresque  Adventures, Rogue, Trickster<br>"+
+        "Historical  Past Events, History<br>"+
+        "Psychological   Mind, Emotions, Inner Conflict",
+        
+        tip: "<br>EPISTOLARY = LETTERS<br>"+
+        "PICARESQUE = ADVENTURES<br>"+
+        "HISTORICAL = HISTORY<br>"+
+        "PSYCHOLOGICAL = MIND<br><br>"+
+        "LET QUICK RECALL<br>"+
+        "Question: What novel is written through letters and diary entries?<br>"+
+        "EPISTOLARY NOVEL<br>"+
+        "Exam Tip: Kapag nakita mo ang keywords na letters, diary entries, at correspondence, tandaan agad ang Epistolary Novel."
+    },
+
+    {
+        question: "Who was the Spanish-mestizo priest who first led the native secular clergy in the Secularization Movement in 1861?",
+        choices: [
+            "Father Jacinto Zamora",
+            "Father Jose Burgos",
+            "Father Gregorio Aglipay",
+            "Father Pedro Pelaez"
+        ],
+        answer: "Father Pedro Pelaez",
+        rationale: "Si Father Pedro Pelaez ay isang Spanish-mestizo Filipino priest na nanguna sa Secularization Movement noong 1861.<br><br>"+
+        "Ang Secularization Movement ay isang kilusan na naglalayong bigyan ng pagkakataon ang mga paring sekular na Pilipino na mamahala sa mga parokya sa halip na manatili lamang sa mga paring regular na kabilang sa mga religious orders.<br><br>"+
+        "Naging mahalaga ang kanyang pamumuno sa pagsusulong ng karapatan ng mga paring Pilipino.<br>"+
+        "Explanation of Choices<br>"+
+        "A. Father Jacinto Zamora – Isa sa tatlong paring GOMBURZA na binitay noong 1872.<br>"+
+        "B. Father Jose Burgos – Kilalang tagapagtaguyod ng karapatan ng mga paring sekular at isa sa GOMBURZA.<br>"+
+        "C. Father Gregorio Aglipay – Nagtatag ng Philippine Independent Church.<br>"+
+        "D. Father Pedro Pelaez – CORRECT. Nanguna sa unang yugto ng Secularization Movement.",
+        
+        keywords: "<br>Person   Important Contribution<br>"+
+        "Pedro Pelaez    Pioneer of Secularization Movement<br>"+
+        "Jose Burgos Secularization advocate; GOMBURZA<br>"+
+        "Jacinto Zamora  GOMBURZA<br>"+
+        "Gregorio Aglipay    Philippine Independent Church",
+        
+        tip: "<br>Pelaez = Pioneer of Secularization<br>"+
+        "Burgos = Secularization + GOMBURZA<br>"+
+        "Zamora = GOMBURZA<br>"+
+        "Aglipay = Philippine Independent Church<br><br>"+
+        "LET QUICK RECALL<br>"+
+        "Question: Who first led the Secularization Movement?<br>"+
+        "PEDRO PELAEZ<br>"+
+        "Exam Tip: Huwag pagpalitin sina Pedro Pelaez at Jose Burgos. Pareho silang mahalaga sa Secularization Movement, ngunit si Pedro Pelaez ang naunang nanguna rito."
+    },
+
+    {
+        question: "Which economic system is primarily based on free enterprise and private ownership of resources?",
+        choices: [
+            "Globalism",
+            "Capitalism",
+            "Socialism",
+            "Communism"
+        ],
+        answer: "Capitalism",
+        rationale: "Ang Capitalism ay isang economic system kung saan ang mga resources, businesses, at means of production ay pagmamay-ari ng mga pribadong indibidwal o kumpanya.<br><br>"+
+        "Nakabatay ito sa private ownership, free enterprise, competition, at profit motive.<br><br>"+
+        "Sa sistemang ito, ang mga indibidwal ay malayang magtayo ng negosyo, magbenta ng produkto, at makipagkompetisyon sa market.<br>"+
+        "Explanation of Choices<br>"+
+        "A. Globalism – Tumutukoy sa mas malawak na ugnayan at interdependence ng mga bansa sa buong mundo.<br>"+
+        "B. Capitalism – CORRECT. Nakabatay sa private ownership at free enterprise.<br>"+
+        "C. Socialism – Binibigyang-diin ang social ownership o public control ng mahahalagang resources at means of production.<br>"+
+        "D. Communism – Isang ideolohiyang naglalayong magkaroon ng classless society at common ownership of productive resources.",
+        
+        keywords: "<br>Economic System  Keywords<br>"+
+        "Capitalism  Private Ownership, Free Enterprise, Profit<br>"+
+        "Socialism   Social Ownership, Equality<br>"+
+        "Communism   Common Ownership, Classless Society<br>"+
+        "Globalism   Global Interdependence",
+        
+        tip: "<br>CAPITALISM = PRIVATE<br>"+
+        "SOCIALISM = SOCIAL OWNERSHIP<br>"+
+        "COMMUNISM = COMMON OWNERSHIP<br>"+
+        "GLOBALISM = GLOBAL CONNECTION<br><br>"+
+        "LET QUICK RECALL<br>"+
+        "Question: What economic system promotes free enterprise and private ownership?<br>"+
+        "CAPITALISM<br>"+
+        "Exam Tip: Kapag nakita mo ang keywords na private ownership, free enterprise, competition, at profit motive, tandaan agad ang Capitalism."
+    },
+
+    {
+        question: "Which Philippine president signed the Indigenous Peoples’ Rights Act (IPRA) into law in 1997?",
+        choices: [
+            "Fidel V. Ramos",
+            "Joseph E. Estrada",
+            "Corazon C. Aquino",
+            "Gloria Macapagal-Arroyo"
+        ],
+        answer: "Fidel V. Ramos",
+        rationale: "Si President Fidel V. Ramos ang lumagda sa Indigenous Peoples’ Rights Act (IPRA) of 1997, na kilala rin bilang Republic Act No. 8371, noong October 29, 1997. <br><br>"+
+        "Layunin ng batas na kilalanin, protektahan, at itaguyod ang karapatan ng Indigenous Cultural Communities (ICCs) at Indigenous Peoples (IPs) sa Pilipinas.<br><br>"+
+        "Kabilang dito ang:<br>"+
+        "Karapatan sa ancestral domains.<br>"+
+        "Pagpapanatili ng kanilang kultura at tradisyon.<br>"+
+        "Pagkilala sa kanilang sariling pamamahala.<br>"+
+        "Proteksyon laban sa diskriminasyon.<br>"+
+        "Explanation of Choices<br>"+
+        "A. Fidel V. Ramos – CORRECT. Lumagda sa IPRA noong October 29, 1997.<br>"+
+        "B. Joseph E. Estrada – Naging pangulo noong 1998.<br>"+
+        "C. Corazon C. Aquino – Naging pangulo mula 1986 hanggang 1992.<br>"+
+        "D. Gloria Macapagal-Arroyo – Naging pangulo mula 2001 hanggang 2010.",
+        
+        keywords: "<br>Keyword  Answer<br>"+
+        "IPRA    Indigenous Peoples' Rights Act<br>"+
+        "Republic Act    RA 8371<br>"+
+        "President   Fidel V. Ramos<br>"+
+        "Year    1997<br>"+
+        "Date Signed October 29, 1997<br>"+
+        "Ancestral Domain    Land rights of Indigenous Peoples<br>"+
+        "NCIP    National Commission on Indigenous Peoples",
+        
+        tip: "<br>Ramos = IPRA<br>"+
+        "RA 8371 = Indigenous Peoples<br>"+
+        "1997 = Year Signed<br>"+
+        "October 29 = Signing Date<br><br>"+
+        "LET QUICK RECALL<br>"+
+        "Question: Who signed IPRA into law in 1997?<br>"+
+        "FIDEL V. RAMOS<br>"+
+        "RA 8371 – October 29, 1997<br>"+
+        "Exam Tip: Kapag nakita mo ang keywords na IPRA, RA 8371, Ancestral Domain, at Indigenous Peoples, tandaan agad si Fidel V. Ramos."
+    },
+
+    {
+        question: "Who is the first Philippine President from the Ilocos region?",
+        choices: [
+            "Ferdinand Marcos",
+            "Ramon Magsaysay",
+            "Manuel Roxas",
+            "Elpidio Quirino"
+        ],
+        answer: "Elpidio Quirino",
+        rationale: "Si Elpidio Quirino ay ipinanganak sa Vigan, Ilocos Sur. Siya ang ikaanim na Pangulo ng Pilipinas (1948–1953).<br>"+
+        "Explanation of Choices:<br>"+
+        "A. Ferdinand Marcos – Ipinanganak sa Sarrat, Ilocos Norte; ika-10 Pangulo.<br>"+
+        "B. Ramon Magsaysay – Ipinanganak sa Zambales; ika-7 Pangulo.<br>"+
+        "C. Manuel Roxas – Ipinanganak sa Capiz; ika-5 Pangulo.<br>"+
+        "D. Elpidio Quirino – Ipinanganak sa Vigan, Ilocos Sur; ika-6 na Pangulo.",
+        
+        keywords: "<br>Person   Birthplace<br>"+
+        "Ferdinand Marcos    Sarrat, Ilocos Norte<br>"+
+        "Elpidio Quirino Vigan, Ilocos Sur<br>"+
+        "Ramon Magsaysay Zambales<br>"+
+        "Manuel Roxas    Capiz",
+        
+        tip: "<br>LET Exam Tip: May ambiguity ang tanong dahil parehong nagmula sa Ilocos Region sina Marcos at Quirino. Kung ang tinutukoy ay unang Pangulo na ipinanganak sa Ilocos Region, kailangan ng mas malinaw na historical wording. Hindi sapat ang choices lamang para mapatunayang si Quirino ang tamang sagot."
+    },
+
+    {
+        question: "This president issued the executive order shifting the Philippine Independence Day from July 04 to June 12.",
+        choices: [
+            "Elpidio Quirino",
+            "Manuel Quezon",
+            "Ramon Magsaysay",
+            "Diosdado Macapagal"
+        ],
+        answer: "Diosdado Macapagal",
+        rationale: "Si Diosdado Macapagal ang pangulong naglabas ng Executive Order No. 28 noong 1962 na naglipat ng pagdiriwang ng Philippine Independence Day mula July 4 to June 12.<br>"+
+        "Ang June 12 ay ang araw ng deklarasyon ng kalayaan ng Pilipinas noong 1898 sa Kawit, Cavite.<br>"+
+        "Explanation of Choices:<br>"+
+        "A. Elpidio Quirino – Ika-6 na Pangulo ng Pilipinas.<br>"+
+        "B. Manuel Quezon – Ika-2 Pangulo; Ama ng Wikang Pambansa.<br>"+
+        "C. Ramon Magsaysay – Ika-7 Pangulo; People's President.<br>"+
+        "D. Diosdado Macapagal – CORRECT. Naglipat ng Independence Day celebration sa June 12.",
+        
+        keywords: "Keyword  Answer<br>"+
+        "June 12 Independence Day    Diosdado Macapagal<br>"+
+        "July 4 Independence Day American recognition of Philippine independence<br>"+
+        "June 12, 1898   Declaration of Philippine Independence<br>"+
+        "Executive Order No. 28  1962",
+        
+        tip: "<brJune 12 = Diosdado Macapagal<br>"+
+        "July 4 = Philippine-American independence recognition<br>"+
+        "Exam Tip: Kapag nakita ang keywords na July 4 to June 12, automatic recall: Diosdado Macapagal!"
+    },
+
+
+
+];
+
+/* =====================================================
+   FEEDBACK & MOTIVATION POOLS (MATCHED BY SCORE)
+===================================================== */
+
+const perItemCorrectFeedbacks = [
+    "Excellent! Keep up the good work!",
+    "Correct! You understand the concept well.",
+    "Very good! Another step closer to becoming an LPT!",
+    "Great job! Keep strengthening your knowledge.",
+    "Outstanding! Your hard work is paying off."
+];
+
+const perItemWrongFeedbacks = [
+    "Not quite! Learn from your mistake and try again.",
+    "Don't give up! Every mistake is an opportunity to learn.",
+    "Keep practicing! Understand the rationale and remember the keywords."
+];
+
+function getScoreBasedFeedback(percent){
+    if(percent === 100){
+        return {
+            headline: "Outstanding! Your hard work is paying off.",
+            message: "Excellent! Keep up the good work! You nailed every single question—truly topnotcher material.",
+            motivation: "Believe in yourself! You are one step closer to your dream."
+        };
+    } else if(percent >= 90){
+        return {
+            headline: "Very good! Another step closer to becoming an LPT!",
+            message: "Correct! You understand the concept well. Just a quick review of the few items you missed and you'll be unstoppable.",
+            motivation: "Every correct answer builds your confidence."
+        };
+    } else if(percent >= 75){
+        return {
+            headline: "Great job! Keep strengthening your knowledge.",
+            message: "You passed the 75% benchmark! Stay consistent and review the keywords below to lock in your score.",
+            motivation: "Don't stop learning! Consistency is the key to success."
+        };
+    } else if(percent >= 50){
+        return {
+            headline: "Keep practicing! Understand the rationale and remember the keywords.",
+            message: "Not quite! Learn from your mistake and try again. You are building momentum—review the rationales carefully and retake the drill.",
+            motivation: "\"Not yet, Future LPT! Keep studying and never lose hope.\""
+        };
+    } else if(percent >= 25){
+        return {
+            headline: "Don't give up! Every mistake is an opportunity to learn.",
+            message: "Keep going! Every question makes you better prepared for the LET. Focus on the teacher tips and keywords below.",
+            motivation: "\"Your score does not define your potential. Learn, improve, and try again!\""
+        };
+    } else {
+        return {
+            headline: "Failed: Try Again — You've Got This!",
+            message: "Don't give up! Every mistake is an opportunity to learn. Read the rationales carefully, rest, and come back stronger.",
+            motivation: "\"Failure is not the opposite of success; it's part of the journey.\" • \"One failed attempt cannot stop a determined future teacher.\""
+        };
+    }
+}
+
+/* =====================================================
+   STATE VARIABLES
+===================================================== */
+
+let currentList = [];
+let currentIndex = 0;
+let userAnswers = [];
+let timerInterval = null;
+let timeLeft = 60; // 1 minute per question
+
+/* =====================================================
+   SHUFFLE HELPER (FISHER-YATES)
+===================================================== */
+
+function shuffleArray(arr){
+    const copy = [...arr];
+    for(let i = copy.length - 1; i > 0; i--){
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+}
+
+/* =====================================================
+   NAVIGATION & FLOW
+===================================================== */
+
+function startGenEd(){
+    currentList = shuffleArray(genEdQuestions).map(q => ({
+        ...q,
+        shuffledChoices: shuffleArray(q.choices)
+    }));
+    currentIndex = 0;
+    userAnswers = new Array(currentList.length).fill(null);
+
+    document.getElementById("home").style.display = "none";
+    document.getElementById("result").style.display = "none";
+    document.getElementById("reviewer").style.display = "block";
+
+    loadQuestion();
+}
+
+function goHome(){
+    clearInterval(timerInterval);
+    document.getElementById("reviewer").style.display = "none";
+    document.getElementById("result").style.display = "none";
+    document.getElementById("home").style.display = "block";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* =====================================================
+   TIMER (1 MINUTE = 60 SECONDS)
+===================================================== */
+
+function startTimer(){
+    clearInterval(timerInterval);
+    timeLeft = 60;
+    updateTimerDisplay();
+
+    timerInterval = setInterval(() => {
+        timeLeft--;
+        updateTimerDisplay();
+
+        if(timeLeft <= 0){
+            clearInterval(timerInterval);
+            if(userAnswers[currentIndex] === null){
+                userAnswers[currentIndex] = "__TIMEOUT__";
+            }
+            nextQuestion();
+        }
+    }, 1000);
+}
+
+function updateTimerDisplay(){
+    const timerEl = document.getElementById("timer");
+    const mins = String(Math.floor(timeLeft / 60)).padStart(2, "0");
+    const secs = String(timeLeft % 60).padStart(2, "0");
+    timerEl.textContent = `${mins}:${secs}`;
+
+    if(timeLeft <= 15){
+        timerEl.classList.add("warning");
+    } else {
+        timerEl.classList.remove("warning");
+    }
+}
+
+/* =====================================================
+   RENDER QUESTION (NO ANSWERS SHOWN YET)
+===================================================== */
+
+function loadQuestion(){
+    const item = currentList[currentIndex];
+    const total = currentList.length;
+
+    document.getElementById("progress").textContent =
+        `Question ${currentIndex + 1} of ${total}`;
+
+    const qEl = document.getElementById("question");
+    qEl.style.animation = "none";
+    qEl.offsetHeight;
+    qEl.style.animation = "questionIn .4s ease";
+    qEl.innerHTML = `${currentIndex + 1}. ${item.question}`;
+
+    const choicesEl = document.getElementById("choices");
+    choicesEl.innerHTML = "";
+
+    const letters = ["A", "B", "C", "D"];
+    item.shuffledChoices.forEach((choiceText, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "choice";
+        if(userAnswers[currentIndex] === choiceText){
+            btn.classList.add("selected");
+        }
+        btn.innerHTML = `<strong>${letters[idx]}.</strong> ${choiceText}`;
+        btn.onclick = () => selectChoice(choiceText, btn);
+        choicesEl.appendChild(btn);
+    });
+
+    const prevBtn = document.querySelector(".prev-btn");
+    prevBtn.disabled = currentIndex === 0;
+    prevBtn.style.opacity = currentIndex === 0 ? "0.5" : "1";
+
+    const nextBtn = document.querySelector(".next-btn");
+    nextBtn.textContent =
+        currentIndex === total - 1 ? "FINISH & VIEW RESULTS →" : "NEXT →";
+
+    if(userAnswers[currentIndex] === "__TIMEOUT__"){
+        clearInterval(timerInterval);
+        document.getElementById("timer").textContent = "TIME UP";
+        document.getElementById("timer").classList.add("warning");
+    } else {
+        startTimer();
+    }
+}
+
+function selectChoice(selectedText, clickedBtn){
+    userAnswers[currentIndex] = selectedText;
+    document.querySelectorAll(".choice").forEach(btn => btn.classList.remove("selected"));
+    clickedBtn.classList.add("selected");
+}
+
+function previousQuestion(){
+    if(currentIndex > 0){
+        currentIndex--;
+        loadQuestion();
+    }
+}
+
+function nextQuestion(){
+    if(currentIndex < currentList.length - 1){
+        currentIndex++;
+        loadQuestion();
+    } else {
+        showResults();
+    }
+}
+
+/* =====================================================
+   RESULTS, COMPUTATION (20% WEIGHT) & FULL REVIEW
+===================================================== */
+
+function showResults(){
+    clearInterval(timerInterval);
+    document.getElementById("reviewer").style.display = "none";
+    document.getElementById("result").style.display = "block";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+
+    const total = currentList.length;
+    let raw = 0;
+
+    const reviewList = document.getElementById("reviewList");
+    reviewList.innerHTML = "";
+
+    currentList.forEach((item, idx) => {
+        const userAns = userAnswers[idx];
+        const isCorrect = userAns === item.answer;
+        if(isCorrect) raw++;
+
+        const yourAnsDisplay =
+            userAns === "__TIMEOUT__"
+                ? `<span style="color:#fbbf24;">No answer (Time's up)</span>`
+                : userAns === null
+                    ? `<span style="color:#94a3b8;">Unanswered</span>`
+                    : `<span style="color:${isCorrect ? '#22c55e' : '#ef4444'};">${userAns}</span>`;
+
+        const itemFeedbackText = isCorrect
+            ? perItemCorrectFeedbacks[idx % perItemCorrectFeedbacks.length]
+            : perItemWrongFeedbacks[idx % perItemWrongFeedbacks.length];
+
+        const card = document.createElement("div");
+        card.className = `review-item ${isCorrect ? "correct-card" : "wrong-card"}`;
+        card.innerHTML = `
+            <div class="review-q">${idx + 1}. ${item.question}</div>
+            <div class="review-ans"><strong>Your Answer:</strong> ${yourAnsDisplay}</div>
+            <div class="review-ans"><strong>Correct Answer:</strong> <span style="color:#22c55e;">${item.answer}</span></div>
+            <div class="item-feedback" style="color:${isCorrect ? '#22c55e' : '#fbbf24'};">${itemFeedbackText}</div>
+            <div class="rationale-box">
+                <strong>📌 Rationale:</strong><br>
+                ${item.rationale}
+                <div class="keywords">🔑 Keywords: ${item.keywords}</div>
+                <div class="let-tip"><strong>💡 LET Tips for Teacher:</strong> ${item.tip}</div>
+            </div>
+        `;
+        reviewList.appendChild(card);
+    });
+
+    const percent = total > 0 ? (raw / total) * 100 : 0;
+    const weighted = percent * 0.20;
+    const passed = percent >= 75;
+    const feedback = getScoreBasedFeedback(percent);
+
+    document.getElementById("genEdPercentBig").textContent = `${percent.toFixed(2)}%`;
+    document.getElementById("genEdRaw").textContent = `${raw} / ${total}`;
+    document.getElementById("genEdPercent").textContent = `${percent.toFixed(2)}%`;
+    document.getElementById("genEdWeighted").textContent = `${weighted.toFixed(2)} / 20.00`;
+
+    const overallStatus = document.getElementById("overallStatus");
+    const genEdStatus = document.getElementById("genEdStatus");
+
+    if(passed){
+        overallStatus.textContent = "Passed: Great Job";
+        overallStatus.className = "overall-status status-pass";
+
+        genEdStatus.textContent = "Passed: Great Job (≥ 75% Target)";
+        genEdStatus.className = "area-status area-pass";
+    } else {
+        overallStatus.textContent = "Failed: Try Again";
+        overallStatus.className = "overall-status status-fail";
+
+        genEdStatus.textContent = "Failed: Try Again (< 75% Target)";
+        genEdStatus.className = "area-status area-fail";
+    }
+
+    document.getElementById("feedbackHeadline").textContent = feedback.headline;
+    document.getElementById("resultMessage").textContent = feedback.message;
+    document.getElementById("motivationQuote").textContent = feedback.motivation;
+
+    document.getElementById("genEdFormula").innerHTML = `
+        <strong>1. Percentage Score:</strong><br>
+        (${raw} ÷ ${total}) × 100 = <strong>${percent.toFixed(2)}%</strong><br><br>
+        <strong>2. Weighted LET Contribution (20%):</strong><br>
+        ${percent.toFixed(2)}% × 0.20 = <strong>${weighted.toFixed(2)} points</strong> (out of 20.00)
+    `;
+}
+
+</script>
+
+</body>
+</html>
