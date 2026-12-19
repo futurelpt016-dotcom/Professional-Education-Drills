@@ -1,0 +1,2284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>LET Board Exam Reviewer 2027 — General Education</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:
+        radial-gradient(circle at top right,#172554 0%,transparent 35%),
+        radial-gradient(circle at bottom left,#111827 0%,transparent 40%),
+        #070b14;
+    color:#f8fafc;
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+/* ================= HEADER ================= */
+
+.header{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    z-index:9999;
+    background:rgba(7,11,20,.97);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid #263449;
+    padding:15px 12px;
+    text-align:center;
+    box-shadow:0 8px 30px rgba(0,0,0,.35);
+}
+
+.header h1{
+    font-size:23px;
+    letter-spacing:1.3px;
+    margin-bottom:5px;
+    background:linear-gradient(90deg,#60a5fa,#93c5fd,#3b82f6);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.header p{
+    color:#94a3b8;
+    font-size:13px;
+}
+
+/* ================= MAIN ================= */
+
+.container{
+    width:94%;
+    max-width:900px;
+    margin:auto;
+    padding-top:115px;
+    padding-bottom:40px;
+}
+
+/* ================= HOME ================= */
+
+.home{
+    text-align:center;
+    animation:fadeUp .6s ease;
+}
+
+.home h2{
+    font-size:29px;
+    margin-bottom:12px;
+}
+
+.home-description{
+    color:#94a3b8;
+    line-height:1.7;
+    margin-bottom:22px;
+}
+
+.card{
+    background:linear-gradient(145deg,rgba(17,24,39,.98),rgba(15,23,42,.96));
+    border:1px solid #263449;
+    border-radius:20px;
+    padding:24px;
+    margin-bottom:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,.3);
+    animation:fadeUp .5s ease;
+}
+
+.card:hover{
+    border-color:#3b82f6;
+}
+
+/* ================= START BUTTON ================= */
+
+.start-wrap{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:12px;
+    margin-top:20px;
+}
+
+.start-btn{
+    min-height:105px;
+    color:white;
+    border-radius:16px;
+    padding:18px;
+    border:1px solid #3b82f6;
+    cursor:pointer;
+    font-weight:bold;
+    font-size:16px;
+    background:linear-gradient(135deg,#1e3a8a,#1d4ed8);
+    transition:.25s;
+}
+
+.start-btn:hover{
+    transform:translateY(-4px);
+    box-shadow:0 12px 28px rgba(29,78,216,.35);
+}
+
+/* ================= BUTTON ================= */
+
+button{
+    border:none;
+    cursor:pointer;
+    font-weight:bold;
+    border-radius:12px;
+    padding:13px 18px;
+    font-size:14px;
+    transition:.2s;
+}
+
+button:active{
+    transform:scale(.96);
+}
+
+button:disabled{
+    cursor:not-allowed;
+}
+
+/* ================= REVIEWER ================= */
+
+#reviewer{
+    display:none;
+}
+
+.top-bar{
+    position:sticky;
+    top:78px;
+    z-index:100;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+    padding:8px 0;
+}
+
+.progress{
+    color:#cbd5e1;
+    font-size:14px;
+    background:rgba(15,23,42,.94);
+    border:1px solid #263449;
+    padding:9px 13px;
+    border-radius:10px;
+}
+
+.timer{
+    background:linear-gradient(135deg,#1e3a8a,#1d4ed8);
+    border:1px solid #3b82f6;
+    padding:9px 15px;
+    border-radius:10px;
+    font-weight:bold;
+    min-width:75px;
+    text-align:center;
+}
+
+.timer.warning{
+    background:#451a03;
+    border-color:#f59e0b;
+    color:#fbbf24;
+    animation:pulse .8s infinite;
+}
+
+.question{
+    font-size:20px;
+    line-height:1.65;
+    margin-bottom:22px;
+    animation:questionIn .4s ease;
+}
+
+.choice{
+    display:block;
+    width:100%;
+    text-align:left;
+    background:linear-gradient(135deg,#172033,#1e293b);
+    color:#f8fafc;
+    margin:11px 0;
+    border:1px solid #334155;
+}
+
+.choice:hover{
+    background:#243249;
+    border-color:#3b82f6;
+    transform:translateX(4px);
+}
+
+.choice.correct{
+    background:linear-gradient(135deg,#14532d,#166534);
+    border-color:#22c55e;
+}
+
+.choice.wrong{
+    background:linear-gradient(135deg,#7f1d1d,#991b1b);
+    border-color:#ef4444;
+}
+
+.rationale{
+    display:none;
+    margin-top:22px;
+    padding:20px;
+    background:linear-gradient(135deg,#111827,#172033);
+    border-left:4px solid #3b82f6;
+    border-radius:12px;
+    line-height:1.75;
+    animation:fadeUp .4s ease;
+}
+
+.rationale strong{
+    color:#60a5fa;
+}
+
+.keywords{
+    color:#fbbf24;
+    font-weight:bold;
+}
+
+.navigation{
+    display:flex;
+    gap:10px;
+    margin-top:22px;
+}
+
+.navigation button{
+    flex:1;
+}
+
+.prev-btn{
+    background:#334155;
+    color:white;
+}
+
+.next-btn{
+    background:linear-gradient(135deg,#1d4ed8,#1e40af);
+    color:white;
+}
+
+/* ================= RESULT ================= */
+
+#result{
+    display:none;
+    animation:resultIn .6s ease;
+}
+
+.result-title{
+    text-align:center;
+    font-size:28px;
+    margin-bottom:20px;
+}
+
+.overall-card{
+    text-align:center;
+    padding:25px;
+    border-radius:20px;
+    background:linear-gradient(145deg,#111827,#0f172a);
+    border:1px solid #334155;
+    margin-bottom:20px;
+}
+
+.overall-label{
+    color:#94a3b8;
+    font-size:14px;
+    margin-bottom:8px;
+}
+
+.overall-score{
+    font-size:48px;
+    font-weight:bold;
+    color:#60a5fa;
+    margin:8px 0;
+}
+
+.overall-status{
+    display:inline-block;
+    padding:10px 25px;
+    border-radius:30px;
+    font-weight:bold;
+    margin-top:10px;
+}
+
+.status-pass{
+    color:#22c55e;
+    background:rgba(34,197,94,.12);
+    border:1px solid #22c55e;
+}
+
+.status-fail{
+    color:#ef4444;
+    background:rgba(239,68,68,.12);
+    border:1px solid #ef4444;
+}
+
+/* ================= SUBJECT RESULT ================= */
+
+.subject-result{
+    background:linear-gradient(145deg,#111827,#0f172a);
+    border:1px solid #263449;
+    border-radius:18px;
+    overflow:hidden;
+    margin-bottom:15px;
+}
+
+.gened-title{
+    padding:15px 18px;
+    background:linear-gradient(135deg,#1e3a8a,#1e40af);
+    font-weight:bold;
+}
+
+.result-row{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    padding:13px 18px;
+    border-bottom:1px solid #263449;
+}
+
+.result-row:last-child{
+    border-bottom:none;
+}
+
+.result-label{
+    color:#94a3b8;
+}
+
+.result-value{
+    font-weight:bold;
+}
+
+.weighted{
+    color:#60a5fa;
+}
+
+.area-status{
+    padding:12px 18px;
+    text-align:center;
+    font-weight:bold;
+    border-top:1px solid #263449;
+}
+
+.area-pass{
+    color:#22c55e;
+    background:rgba(34,197,94,.08);
+}
+
+.area-fail{
+    color:#ef4444;
+    background:rgba(239,68,68,.08);
+}
+
+/* ================= FORMULA ================= */
+
+.formula-box{
+    margin:20px 0;
+    padding:18px;
+    background:#080d18;
+    border:1px solid #263449;
+    border-radius:12px;
+    line-height:1.8;
+}
+
+.formula-box strong{
+    color:#60a5fa;
+}
+
+/* ================= BUTTONS RESULT ================= */
+
+.restart-btn{
+    width:100%;
+    background:linear-gradient(135deg,#1d4ed8,#1e40af);
+    color:white;
+    margin-top:10px;
+}
+
+.home-btn{
+    width:100%;
+    background:#334155;
+    color:white;
+    margin-top:10px;
+}
+
+/* ================= FOOTER ================= */
+
+.footer{
+    text-align:center;
+    padding:30px 15px;
+    color:#64748b;
+    font-size:13px;
+}
+
+/* ================= ANIMATIONS ================= */
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(18px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes questionIn{
+    from{
+        opacity:0;
+        transform:translateX(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateX(0);
+    }
+}
+
+@keyframes resultIn{
+    from{
+        opacity:0;
+        transform:scale(.95);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+@keyframes pulse{
+    0%,100%{
+        box-shadow:0 0 0 rgba(245,158,11,0);
+    }
+    50%{
+        box-shadow:0 0 20px rgba(245,158,11,.35);
+    }
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:650px){
+
+    .header h1{
+        font-size:19px;
+    }
+
+    .header p{
+        font-size:11px;
+    }
+
+    .container{
+        width:92%;
+        padding-top:105px;
+    }
+
+    .start-btn{
+        min-height:80px;
+    }
+
+    .question{
+        font-size:18px;
+    }
+
+    .top-bar{
+        top:75px;
+    }
+
+    .navigation{
+        flex-direction:column;
+    }
+
+    .overall-score{
+        font-size:40px;
+    }
+
+    .result-row{
+        font-size:14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+
+    <h1>LET BOARD EXAM REVIEWER 2027</h1>
+
+    <p>
+        General Education Only • Purposive Communication, Math, Science, Social Studies &amp; Ethics
+    </p>
+
+</header>
+
+
+<main class="container">
+
+<!-- =====================================================
+     HOME
+===================================================== -->
+
+<section id="home" class="home">
+
+    <div class="card">
+
+        <h2>General Education Reviewer</h2>
+
+        <p class="home-description">
+            Practice General Education items across English, Filipino, Mathematics, Science,
+            Social Science, and Ethics with randomized questions, randomized choices,
+            rationale, keywords, score breakdown, and a 2-minute timer per question.
+        </p>
+
+        <div class="start-wrap">
+
+            <button
+                class="start-btn"
+                onclick="startGenEd()">
+
+                START GENERAL EDUCATION DRILL
+                <br>
+                <small>20% Licensure Weight • 75% Passing Benchmark</small>
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div class="card">
+
+        <h3>General Education Grading &amp; Target</h3>
+
+        <br>
+
+        <p class="home-description">
+
+            General Education Weight in LET (Secondary) = <b>20%</b>
+            <br>
+            Passing Benchmark = <b>75%</b>
+            <br>
+            Timer per Item = <b>02:00 (120 seconds)</b>
+
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     REVIEWER
+===================================================== -->
+
+<section id="reviewer">
+
+    <div class="top-bar">
+
+        <div
+            class="progress"
+            id="progress">
+
+            Question 1 of 1
+
+        </div>
+
+        <div
+            class="timer"
+            id="timer">
+
+            02:00
+
+        </div>
+
+    </div>
+
+
+    <div class="card">
+
+        <div
+            id="question"
+            class="question">
+        </div>
+
+
+        <div id="choices"></div>
+
+
+        <div
+            id="rationale"
+            class="rationale">
+        </div>
+
+
+        <div class="navigation">
+
+            <button
+                class="prev-btn"
+                onclick="previousQuestion()">
+
+                ← PREVIOUS
+
+            </button>
+
+
+            <button
+                class="next-btn"
+                onclick="nextQuestion()">
+
+                NEXT →
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     FINAL RESULT
+===================================================== -->
+
+<section id="result">
+
+    <h2 class="result-title">
+        GENERAL EDUCATION REVIEW RESULT
+    </h2>
+
+
+    <div class="overall-card">
+
+        <div class="overall-label">
+            GENERAL EDUCATION PERCENTAGE SCORE
+        </div>
+
+        <div
+            class="overall-score"
+            id="genEdPercentBig">
+
+            0.00%
+
+        </div>
+
+        <div
+            id="overallStatus"
+            class="overall-status">
+
+            RESULT
+
+        </div>
+
+    </div>
+
+
+    <!-- GENED BREAKDOWN -->
+
+    <div class="subject-result">
+
+        <div class="gened-title">
+            GENERAL EDUCATION — 20% WEIGHT
+        </div>
+
+        <div class="result-row">
+
+            <span class="result-label">
+                Raw Score
+            </span>
+
+            <span
+                class="result-value"
+                id="genEdRaw">
+
+                0 / 0
+
+            </span>
+
+        </div>
+
+        <div class="result-row">
+
+            <span class="result-label">
+                Percentage Score
+            </span>
+
+            <span
+                class="result-value"
+                id="genEdPercent">
+
+                0.00%
+
+            </span>
+
+        </div>
+
+        <div class="result-row">
+
+            <span class="result-label">
+                Weighted Contribution (out of 20)
+            </span>
+
+            <span
+                class="result-value weighted"
+                id="genEdWeighted">
+
+                0.00
+
+            </span>
+
+        </div>
+
+        <div
+            id="genEdStatus"
+            class="area-status">
+
+            STATUS
+
+        </div>
+
+    </div>
+
+
+    <!-- COMPUTATION -->
+
+    <div class="card">
+
+        <h3>
+            Score Computation
+        </h3>
+
+        <div
+            class="formula-box"
+            id="genEdFormula">
+        </div>
+
+    </div>
+
+
+    <!-- MESSAGE -->
+
+    <div class="card">
+
+        <p
+            id="resultMessage"
+            style="
+                text-align:center;
+                color:#cbd5e1;
+                line-height:1.7;
+            ">
+        </p>
+
+    </div>
+
+
+    <button
+        class="restart-btn"
+        onclick="startGenEd()">
+
+        🔄 REVIEW AGAIN
+
+    </button>
+
+
+    <button
+        class="home-btn"
+        onclick="goHome()">
+
+        ← BACK TO HOME
+
+    </button>
+
+</section>
+
+</main>
+
+
+<footer class="footer">
+    LET Board Exam Reviewer 2027 • General Education
+</footer>
+
+
+<script>
+
+/* =====================================================
+   GENERAL EDUCATION QUESTION BANK
+===================================================== */
+
+const genEdQuestions = [
+
+{
+    question:"Sahara is to largest desert, as amazon is to largest ___.",
+    choices:[
+        "mountain",
+        "forest",
+        "aquatic",
+        "tundra"
+    ],
+    answer:"forest",
+    rationale:
+        "Ang Sahara ay kilala bilang pinakamalaking mainit na disyerto (largest hot desert) sa buong mundo. Samantala, ang Amazon ay kilala dahil sa pagkakaroon ng pinakamalaking tropikal na kagubatan (largest tropical rainforest) sa mundo.<br>"+
+        "Ang ugnayan ng dalawang salita ay batay sa kanilang pagkakakilanlan bilang pinakamalaki sa kani-kanilang uri.",
+    keywords:
+        "🔑 Sahara – Largest Hot Desert<br>"+
+        "🔑 Amazon – Largest Tropical Rainforest<br>"+
+        "🔑 Forest – Kagubatan<br>"+
+        "🔑 Analogy – Pagkakatulad ng ugnayan ng dalawang pares ng salita<br>"+
+        "🔑 Tandaan sa LET: Sahara = Desert; Amazon = Forest."
+},
+
+{
+    question:"She is the first Filipino to win the British Fleet Street Award for Journalism.",
+    choices:[
+        "Jessica Soho",
+        "Korina Sanchez",
+        "Mel Tiangco",
+        "Cecilia Palma"
+    ],
+    answer:"Jessica Soho",
+    rationale:
+        "Si Jessica Soho ay isang kilalang Filipina broadcast journalist na kinilala sa larangan ng pamamahayag. Siya ang itinuturing na unang Pilipinang tumanggap ng British Fleet Street Award for Journalism, isang pagkilala sa kahusayan sa journalism.",
+    keywords:
+        "🔑 Jessica Soho – Filipino Broadcast Journalist<br>"+
+        "🔑 British Fleet Street Award – International Journalism Award<br>"+
+        "🔑 1998 – Taon kung kailan niya natanggap ang parangal<br>"+
+        "🔑 Journalism – Pamamahayag<br>"+
+        "🔑 First Filipino – Unang Pilipino na nakatanggap ng naturang parangal<br>"+
+        "🔑 Tandaan sa LET: Jessica Soho = British Fleet Street Award (1998)."
+},
+
+{
+    question:"Which epic of the Maranao was recognized by UNESCO as a masterpiece of the oral and intangible heritage of humanity?",
+    choices:[
+        "Biag ni Lam-ang",
+        "Tanaga",
+        "Darangen",
+        "Bantugan"
+    ],
+    answer:"Darangen",
+    rationale:
+        "Ang Darangen ay isang sinaunang epiko ng mga Maranao sa Mindanao. Naglalaman ito ng kanilang kasaysayan, kultura, tradisyon, paniniwala, at mga kabayanihan.<br>"+
+        "Kinilala ito ng UNESCO noong 2005 bilang isang Masterpiece of the Oral and Intangible Heritage of Humanity dahil sa kahalagahan nito sa kultura at panitikang Pilipino.",
+    keywords:
+        "🔑 Darangen – Epiko ng mga Maranao<br>"+
+        "🔑 Maranao – Pangkat-etniko sa Mindanao<br>"+
+        "🔑 UNESCO – United Nations Educational, Scientific and Cultural Organization<br>"+
+        "🔑 2005 – Taon ng pagkilala<br>"+
+        "🔑 Oral Tradition – Tradisyong pasalita<br>"+
+        "🔑 Intangible Heritage – Di-nahahawakang pamanang kultura<br>"+
+        "🔑 Tandaan sa LET: Darangen = Maranao Epic = UNESCO Recognition (2005)."
+},
+
+{
+    question:"The least common multiple of 12 and 16 is ___.",
+    choices:[
+        "96",
+        "72",
+        "48",
+        "24"
+    ],
+    answer:"48",
+    rationale:
+        "Ang Least Common Multiple (LCM) ay ang pinakamaliit na positibong bilang na parehong multiple ng dalawang ibinigay na numero.<br>"+
+        "Multiples ng 12:<br>"+
+        "12, 24, 36, 48, 60, 72...<br>"+
+        "Multiples ng 16:<br>"+
+        "16, 32, 48, 64, 80...<br>"+
+        "Ang pinakamaliit na common multiple nila ay 48.",
+    keywords:
+        "🔑 LCM – Least Common Multiple<br>"+
+        "🔑 Multiple – Mga bilang na makukuha sa pagpaparami.<br>"+
+        "🔑 Common Multiple – Magkaparehong multiple ng dalawang numero.<br>"+
+        "🔑 Least – Pinakamaliit.<br>"+
+        "🔑 Tandaan sa LET: LCM = Pinakamaliit na common multiple."
+},
+
+{
+    question:"Why is it not quite possible for a viruses to live and multiply in the outer layers of our skin?",
+    choices:[
+        "The outer layer of the skin has a lower temperature unsuitable for viruses.",
+        "The outer layer of the skin has oil which is harmful to viruses.",
+        "The outer layer of the skin has dead cells only.",
+        "The outer layer of the skin has salt from perspiration which is harmful to viruses."
+    ],
+    answer:"The outer layer of the skin has dead cells only.",
+    rationale:
+        "Ang pinakalabas na bahagi ng balat na tinatawag na epidermis (stratum corneum) ay binubuo ng mga patay na selula na walang aktibong makinarya ng selula.<br>"+
+        "Ang mga virus ay nangangailangan ng buhay na host cell upang makapagparami. Hindi nila kayang magparami nang mag-isa sa mga patay na selula ng balat.",
+    keywords:
+        "🔑 Virus – Mikroorganismong nangangailangan ng host cell upang dumami.<br>"+
+        "🔑 Outer Layer of Skin – Pinakalabas na bahagi ng balat.<br>"+
+        "🔑 Dead Cells – Mga patay na selula.<br>"+
+        "🔑 Host Cell – Buhay na selulang ginagamit ng virus upang makapagparami.<br>"+
+        "🔑 Epidermis – Pinakalabas na bahagi ng balat.<br>"+
+        "🔑 Stratum Corneum – Pinakalabas na patong ng epidermis na binubuo ng mga patay na selula.<br>"+
+        "🔑 Tandaan sa LET: Virus cannot reproduce independently. It needs a living host cell. Kaya ang tamang sagot ay C."
+},
+
+{
+    question:"“Mi Primera Inspiracion” was the first poem that Rizal wrote as a birthday offering to his ___.",
+    choices:[
+        "sibling",
+        "family",
+        "father",
+        "mother"
+    ],
+    answer:"mother",
+    rationale:
+        "Ang “Mi Primera Inspiracion” ay isang tula na isinulat ni Dr. Jose Rizal bilang handog sa kaarawan ng kanyang ina na si Teodora Alonso Realonda.<br>"+
+        "Ipinapakita ng tulang ito ang pagmamahal, paggalang, at pagpapahalaga ni Rizal sa kanyang ina.",
+    keywords:
+        "🔑 Mi Primera Inspiracion – My First Inspiration (Aking Unang Inspirasyon)<br>"+
+        "🔑 Jose Rizal – Pambansang Bayani ng Pilipinas<br>"+
+        "🔑 Teodora Alonso Realonda – Ina ni Jose Rizal<br>"+
+        "🔑 Birthday Offering – Handog sa kaarawan<br>"+
+        "🔑 Mother – Ina<br>"+
+        "🔑 Poem – Tula<br>"+
+        "🔑 Tandaan sa LET: Mi Primera Inspiracion = Birthday offering to his Mother (Teodora Alonso)."
+},
+
+{
+    question:"The first version of HTML was written by ___.",
+    choices:[
+        "Charles Babbage",
+        "Tim Berners-Lee",
+        "Ajay Bhatt",
+        "Robert Dennard"
+    ],
+    answer:"Tim Berners-Lee",
+    rationale:
+        "Si Tim Berners-Lee ang lumikha ng unang bersyon ng HTML (HyperText Markup Language) noong 1991.<br>"+
+        "Ginamit ang HTML bilang pangunahing markup language sa pagbuo at pag-istruktura ng mga web page sa World Wide Web (WWW).",
+    keywords:
+        "🔑 HTML – HyperText Markup Language<br>"+
+        "🔑 Tim Berners-Lee – Ama ng World Wide Web<br>"+
+        "🔑 1991 – Taon ng unang bersyon ng HTML<br>"+
+        "🔑 Web Page – Pahinang makikita sa internet<br>"+
+        "🔑 Markup Language – Wikang ginagamit sa pagbuo at pag-istruktura ng web content<br>"+
+        "🔑 WWW – World Wide Web<br>"+
+        "Tandaan sa LET (TLE-ICT):<br>"+
+        "🔑 Tim Berners-Lee = HTML / World Wide Web<br>"+
+        "🔑 Charles Babbage = Father of the Computer<br>"+
+        "🔑 Ajay Bhatt = Co-inventor of USB<br>"+
+        "🔑 Robert Dennard = DRAM (Dynamic RAM) invention"
+},
+
+{
+    question:"All these are famous Filipino painters EXCEPT ___.",
+    choices:[
+        "Juan Nakpil",
+        "Fernando Amorsolo",
+        "Juan Luna",
+        "Benedicto Cabrera"
+    ],
+    answer:"Juan Nakpil",
+    rationale:
+        "Si Juan Nakpil ay hindi pintor kundi isang kilalang arkitekto sa Pilipinas. Kinilala siya bilang National Artist for Architecture noong 1973.<br>"+
+        "Samantala, sina Fernando Amorsolo, Juan Luna, at Benedicto Cabrera ay mga kilalang Pilipinong pintor.",
+    keywords:
+        "🔑 Juan Nakpil – Arkitekto; National Artist for Architecture.<br>"+
+        "🔑 Fernando Amorsolo – Pintor; kilala sa mga tanawing rural at makukulay na sining.<br>"+
+        "🔑 Juan Luna – Pintor; tanyag sa obrang Spoliarium.<br>"+
+        "🔑 Benedicto Cabrera (BenCab) – Pintor; National Artist for Visual Arts.<br>"+
+        "🔑 EXCEPT – Hanapin ang hindi kabilang sa grupo.<br>"+
+        "🔑 Tandaan sa LET: Juan Nakpil = Architecture, hindi Painting."
+},
+
+{
+    question:"What highly popular news magazine show that covers a wide range of topics, including human interest stories, cultural features, investigative reports, and viral trends?",
+    choices:[
+        "Kapuso Mo, Jessica Soho",
+        "i-Witness",
+        "Reporter's Notebook",
+        "Pinoy True Stories"
+    ],
+    answer:"Kapuso Mo, Jessica Soho",
+    rationale:
+        "Ang Kapuso Mo, Jessica Soho (KMJS) ay isang tanyag na news magazine show ng GMA Network na pinangungunahan ni Jessica Soho.<br>"+
+        "Tumatampok dito ang iba't ibang paksa tulad ng mga kuwentong pantao (human interest stories), kultura, mga imbestigasyon, kakaibang pangyayari, at mga nauusong kuwento (viral trends).",
+    keywords:
+        "🔑 Kapuso Mo, Jessica Soho (KMJS) – News Magazine Show<br>"+
+        "🔑 Jessica Soho – Host at mamamahayag<br>"+
+        "🔑 Human Interest Stories – Mga kuwentong may kaugnayan sa buhay ng tao<br>"+
+        "🔑 Cultural Features – Mga tampok tungkol sa kultura at tradisyon<br>"+
+        "🔑 Investigative Reports – Mga ulat na bunga ng masusing pagsisiyasat<br>"+
+        "🔑 Viral Trends – Mga kuwentong mabilis na kumakalat sa internet<br>"+
+        "🔑 Tandaan sa LET: KMJS = Human Interest + Culture + Investigative Reports + Viral Trends."
+},
+
+{
+    question:"Bahagi ng pananalita na tumutukoy sa ngalan ng tao, hayop, bagay, pook, pangyayari, o ideya ay ___.",
+    choices:[
+        "pandiwa",
+        "pangalan",
+        "panghalip",
+        "pangngalan"
+    ],
+    answer:"pangngalan",
+    rationale:
+        "Ang pangngalan ay bahagi ng pananalita na tumutukoy sa ngalan ng tao, hayop, bagay, pook, pangyayari, o ideya.<br>"+
+        "Mga halimbawa:<br>"+
+        "Tao – Jose, Maria, guro<br>"+
+        "Hayop – aso, pusa, ibon<br>"+
+        "Bagay – mesa, lapis, libro<br>"+
+        "Pook – paaralan, simbahan, Pilipinas<br>"+
+        "Pangyayari – kaarawan, pista<br>"+
+        "Ideya – pagmamahal, kalayaan, katapatan",
+    keywords:
+        "🔑 Pangngalan – Ngalan ng tao, hayop, bagay, pook, pangyayari, o ideya.<br>"+
+        "🔑 Pandiwa – Salitang nagsasaad ng kilos o galaw.<br>"+
+        "🔑 Panghalip – Salitang pamalit sa pangngalan.<br>"+
+        "🔑 Pangalan – Karaniwang tawag sa ngalan; hindi ito ang tiyak na terminong panggramatika sa tanong.<br>"+
+        "🔑 Tandaan sa LET: Pangngalan = Ngalan (Name/Noun)."
+},
+
+{
+    question:"Samuel Langhorne Clemens was an American writer, publisher, and lecturer. His novels include The Mysterious Stranger and The Adventures of Tom Sawyer, and known by his pen name ___.",
+    choices:[
+        "George Eliot",
+        "Mark Twain",
+        "Lewis Caroll",
+        "O. Henry"
+    ],
+    answer:"Mark Twain",
+    rationale:
+        "Si Samuel Langhorne Clemens ay isang Amerikanong manunulat, publisher, at lecturer na mas kilala sa kanyang sagisag-panulat (pen name) na Mark Twain.<br>"+
+        "Kabilang sa kanyang mga tanyag na akda ang The Adventures of Tom Sawyer at The Adventures of Huckleberry Finn.",
+    keywords:
+        "🔑 Samuel Langhorne Clemens – Tunay na pangalan ni Mark Twain.<br>"+
+        "🔑 Mark Twain – Pen name o sagisag-panulat.<br>"+
+        "🔑 The Adventures of Tom Sawyer – Kilalang nobela.<br>"+
+        "🔑 American Writer – Amerikanong manunulat.<br>"+
+        "🔑 Pen Name – Pangalang ginagamit ng isang manunulat sa halip na tunay na pangalan.<br>"+
+        "Tandaan sa LET:<br>"+
+        "🔑 Samuel Clemens = Mark Twain<br>"+
+        "🔑 George Eliot = Mary Ann Evans<br>"+
+        "🔑 Lewis Carroll = Charles Lutwidge Dodgson<br>"+
+        "🔑 O. Henry = William Sydney Porter"
+},
+
+{
+    question:"The first Philippine micro - satellite orbiting Earth is ___.",
+    choices:[
+        "Divina-1",
+        "Maganda-1",
+        "Diwata-1",
+        "Bathaluman-1"
+    ],
+    answer:"Diwata-1",
+    rationale:
+        "Ang Diwata-1 ang unang Philippine microsatellite na inilunsad sa kalawakan noong March 23, 2016.<br>"+
+        "Ito ay isang maliit na satellite na ginawa ng mga Pilipinong siyentipiko at inhinyero sa pakikipagtulungan sa mga eksperto mula sa Japan. Ginamit ito para sa pagmamasid sa kalagayan ng kapaligiran, agrikultura, at likas na yaman ng Pilipinas.",
+    keywords:
+        "🔑 Diwata-1 – Unang Philippine microsatellite.<br>"+
+        "🔑 Microsatellite – Maliit na satellite na umiikot sa Earth.<br>"+
+        "🔑 March 23, 2016 – Petsa ng paglulunsad.<br>"+
+        "🔑 Earth Observation – Pagmamasid sa kalagayan ng mundo.<br>"+
+        "🔑 PAGASA/DOST – Mga institusyong may kaugnayan sa programang pangkalawakan ng Pilipinas.<br>"+
+        "🔑 Tandaan sa LET: Diwata-1 = First Philippine Microsatellite (2016)."
+},
+
+{
+    question:"Arrange the chronological order of Rizal's works. I. Mi Primera Inspiracion II. El Filibusterismo III. A Las Flores de Heidelberg IV. Noli Me Tangere",
+    choices:[
+        "IV, I, II and III",
+        "II, IV, I and III",
+        "I, II, III and IV",
+        "I, III, IV and II"
+    ],
+    answer:"I, III, IV and II",
+    rationale:
+        "Ang tamang pagkakasunod-sunod ng mga akda ni Dr. Jose Rizal ay:<br>"+
+        "1. I. Mi Primera Inspiracion (1874) – Isang tula na inialay ni Rizal sa kanyang ina.<br>"+
+        "2. III. A Las Flores de Heidelberg (1886) – Isang tulang isinulat niya habang nasa Heidelberg, Germany.<br>"+
+        "3. IV. Noli Me Tangere (1887) – Unang nobela ni Rizal na inilathala sa Berlin, Germany.<br>"+
+        "4. II. El Filibusterismo (1891) – Ikalawang nobela ni Rizal na inilathala sa Ghent, Belgium.<br>"+
+        "Kaya ang tamang sagot ay D. I, III, IV and II.",
+    keywords:
+        "🔑 Mi Primera Inspiracion – 1874; Tula para sa ina.<br>"+
+        "🔑 A Las Flores de Heidelberg – 1886; Tula sa Germany.<br>"+
+        "🔑 Noli Me Tangere – 1887; Unang nobela.<br>"+
+        "🔑 El Filibusterismo – 1891; Ikalawang nobela.<br>"+
+        "🔑 Chronological Order – Pagkakasunod-sunod ayon sa panahon o petsa.<br>"+
+        "🔑 Tandaan sa LET: 1874 → 1886 → 1887 → 1891."
+},
+
+{
+    question:"The first female president of the Philippines was ___.",
+    choices:[
+        "Gloria Arroyo",
+        "Corazon Aquino️",
+        "Teodora Alonso",
+        "Melchora Aquino"
+    ],
+    answer:"Corazon Aquino️",
+    rationale:
+        "Si Corazon C. Aquino ang kauna-unahang babaeng naging Pangulo ng Pilipinas. Nanungkulan siya mula 1986 hanggang 1992 matapos ang People Power Revolution noong Pebrero 1986.<br>"+
+        "Tinagurian din siyang Ina ng Demokrasya sa Pilipinas dahil sa kanyang mahalagang papel sa pagbabalik ng demokrasya sa bansa.",
+    keywords:
+        "🔑 Corazon Aquino – Unang babaeng Pangulo ng Pilipinas.<br>"+
+        "🔑 1986–1992 – Panahon ng kanyang panunungkulan.<br>"+
+        "🔑 People Power Revolution – Rebolusyon noong Pebrero 1986.<br>"+
+        "🔑 Demokrasya – Pamahalaang nagbibigay ng kapangyarihan sa mamamayan.<br>"+
+        "🔑 Gloria Macapagal Arroyo – Ikalawang babaeng Pangulo ng Pilipinas.<br>"+
+        "🔑 Teodora Alonso – Ina ni Jose Rizal.<br>"+
+        "🔑 Melchora Aquino – Kilala bilang Tandang Sora.<br>"+
+        "🔑 Tandaan sa LET: Corazon Aquino = First Female President of the Philippines (1986)."
+},
+
+{
+    question:"Rizal expressed his readiness to sacrifice his life for his country in his poem entitled ___.",
+    choices:[
+        "Mi Ultimo Adios",
+        "A La Juventud Filipina",
+        "Noli Me Tangere",
+        "Himno al Trabajo"
+    ],
+    answer:"Mi Ultimo Adios",
+    rationale:
+        "Ang Mi Ultimo Adios (Ang Huli Kong Paalam) ay isang tanyag na tulang isinulat ni Dr. Jose Rizal bago siya bitayin noong Disyembre 30, 1896.<br>"+
+        "Sa tulang ito, ipinahayag ni Rizal ang kanyang pagmamahal sa Pilipinas at kahandaang ialay ang kanyang buhay para sa kalayaan ng bayan.",
+    keywords:
+        "🔑 Mi Ultimo Adios – Ang Huli Kong Paalam.<br>"+
+        "🔑 Jose Rizal – Pambansang Bayani ng Pilipinas.<br>"+
+        "🔑 Sacrifice – Pagsasakripisyo para sa bayan.<br>"+
+        "🔑 Patriotism – Pagmamahal sa sariling bansa.<br>"+
+        "🔑 December 30, 1896 – Araw ng pagbitay kay Rizal.<br>"+
+        "🔑 Nationalism – Pagpapahalaga at pagtatanggol sa sariling bansa.<br>"+
+        "Tandaan sa LET:<br>"+
+        "🔑 Mi Ultimo Adios = Huling Paalam at sakripisyo para sa bayan.<br>"+
+        "🔑 A La Juventud Filipina = Para sa kabataang Pilipino.<br>"+
+        "🔑 Noli Me Tangere = Unang nobela ni Rizal.<br>"+
+        "🔑 Himno al Trabajo = Awit para sa paggawa."
+},
+
+{
+    question:"The instinctual drive to seek pleasure and avoid discomfort, influencing behavior and decision-making in pursuit of satisfying biological and psychological needs is called ___.",
+    choices:[
+        "pleasure principle️",
+        "axiomatic principle",
+        "scientific principle",
+        "ethical principle"
+    ],
+    answer:"pleasure principle️",
+    rationale:
+        "Ang Pleasure Principle ay isang konsepto sa teoryang psychoanalytic ni Sigmund Freud. Tumutukoy ito sa likas na pagnanais ng tao na makaranas ng kasiyahan at maiwasan ang sakit, hirap, o hindi komportableng pakiramdam.<br>"+
+        "Ito ay may kaugnayan sa agarang pagtugon sa mga pangangailangan at kagustuhan ng tao.",
+    keywords:
+        "🔑 Pleasure Principle – Prinsipyong naghahangad ng kasiyahan at umiiwas sa discomfort.<br>"+
+        "🔑 Sigmund Freud – Ama ng Psychoanalysis.<br>"+
+        "🔑 Id – Bahagi ng personalidad na sumusunod sa Pleasure Principle.<br>"+
+        "🔑 Immediate Gratification – Agarang pagtugon sa kagustuhan.<br>"+
+        "🔑 Biological Needs – Mga pangangailangang pisikal ng tao.<br>"+
+        "🔑 Psychological Needs – Mga pangangailangang pangkaisipan at emosyonal.<br>"+
+        "🔑 Tandaan sa LET: Pleasure Principle = Id = Seek Pleasure and Avoid Pain."
+},
+
+{
+    question:"The Department of Education crafted the set of general guidelines of the development on the school, regional and national levels through the ___.",
+    choices:[
+        "Values Education Curriculum",
+        "Values Education Practice",
+        "Values Education Framework",
+        "Values Education Regulation"
+    ],
+    answer:"Values Education Framework",
+    rationale:
+        "Ang Values Education Framework ay nagsisilbing gabay ng Department of Education (DepEd) sa pagpapaunlad at pagpapatupad ng edukasyong pagpapahalaga sa iba't ibang antas ng sistema ng edukasyon, kabilang ang paaralan, rehiyon, at pambansang antas.<br>"+
+        "Layunin nitong malinang ang mabuting asal, tamang pagpapasya, responsibilidad, at positibong pagpapahalaga ng mga mag-aaral.",
+    keywords:
+        "🔑 DepEd – Department of Education.<br>"+
+        "🔑 Values Education – Edukasyong Pagpapahalaga.<br>"+
+        "🔑 Framework – Balangkas o pangkalahatang gabay.<br>"+
+        "🔑 School Level – Antas ng paaralan.<br>"+
+        "🔑 Regional Level – Antas ng rehiyon.<br>"+
+        "🔑 National Level – Pambansang antas.<br>"+
+        "🔑 General Guidelines – Pangkalahatang mga panuntunan.<br>"+
+        "🔑 Tandaan sa LET: Values Education Framework = Gabay sa pagpapaunlad ng Values Education sa School, Regional, at National Levels."
+},
+
+{
+    question:"Trafalgar Square is the most famous square in ___. ",
+    choices:[
+        "Europe",
+        "Malaysia",
+        "England",
+        "Hong Kong"
+    ],
+    answer:"England",
+    rationale:
+        "Ang Trafalgar Square ay isang tanyag na pampublikong liwasan na matatagpuan sa London, England.<br>"+
+        "Kilala ito dahil sa Nelson's Column, mga monumento, fountain, at mga makasaysayang pangyayari. Isa rin ito sa mga kilalang pasyalan sa England.",
+    keywords:
+        "🔑 Trafalgar Square – Sikat na pampublikong liwasan.<br>"+
+        "🔑 London – Kabisera ng England.<br>"+
+        "🔑 England – Bansang kinaroroonan ng Trafalgar Square.<br>"+
+        "🔑 Nelson's Column – Bantog na monumento sa Trafalgar Square.<br>"+
+        "🔑 Landmark – Kilalang pook o palatandaan.<br>"+
+        "🔑 Tandaan sa LET: Trafalgar Square = London = England."
+},
+
+{
+    question:"Which rod-shaped, motile, and spore-forming bacterium that lives in the soil but is also a natural microbiota of the mammalian gastrointestinal tract?",
+    choices:[
+        "campylobacter jejuni",
+        "helicobacter pylori",
+        "bacillus clausii",
+        "vibrio cholerae"
+    ],
+    answer:"bacillus clausii",
+    rationale:
+        "Ang Bacillus clausii ay isang uri ng bakterya na may hugis-pamalo (rod-shaped), nakakagalaw (motile), at nakakabuo ng spores (spore-forming).<br>"+
+        "Matatagpuan ito sa lupa at maaari ring maging bahagi ng likas na mikrobyota ng gastrointestinal tract ng mga mammal, kabilang ang tao.",
+    keywords:
+        "🔑 Bacillus clausii – Bakterya na matatagpuan sa lupa at bituka.<br>"+
+        "🔑 Rod-shaped – Hugis-pamalo o pahaba.<br>"+
+        "🔑 Motile – May kakayahang gumalaw.<br>"+
+        "🔑 Spore-forming – Nakagagawa ng spores upang mabuhay sa mahihirap na kondisyon.<br>"+
+        "🔑 Soil – Lupa.<br>"+
+        "🔑 Gastrointestinal Tract – Sistema ng panunaw.<br>"+
+        "🔑 Microbiota – Mga mikroorganismong likas na naninirahan sa katawan.<br>"+
+        "Tandaan sa LET:<br>"+
+        "🔑 Bacillus clausii = Rod-shaped + Motile + Spore-forming.<br>"+
+        "🔑 Campylobacter jejuni = Karaniwang sanhi ng bacterial gastroenteritis.<br>"+
+        "🔑 Helicobacter pylori = Kaugnay ng peptic ulcer.<br>"+
+        "🔑 Vibrio cholerae = Sanhi ng cholera."
+},
+
+{
+    question:"Which of the following is an autotroph?",
+    choices:[
+        "dog",
+        "algae",
+        "bird",
+        "fish"
+    ],
+    answer:"algae",
+    rationale:
+        "Ang Algae (lumot-dagat) ay isang halimbawa ng autotroph dahil nakakagawa ito ng sarili nitong pagkain sa pamamagitan ng photosynthesis gamit ang liwanag ng araw, tubig, at carbon dioxide.<br>"+
+        "Samantala, ang aso, ibon, at isda ay mga heterotroph dahil kumukuha sila ng pagkain mula sa ibang organismo.",
+    keywords:
+        "🔑 Autotroph – Organismong nakakagawa ng sariling pagkain.<br>"+
+        "🔑 Algae – Organismong karaniwang gumagawa ng pagkain sa pamamagitan ng photosynthesis.<br>"+
+        "🔑 Photosynthesis – Proseso ng paggawa ng pagkain gamit ang enerhiya mula sa araw.<br>"+
+        "🔑 Heterotroph – Organismong umaasa sa ibang organismo bilang pagkain.<br>"+
+        "🔑 Chlorophyll – Berdeng pigment na tumutulong sa pagsipsip ng liwanag.<br>"+
+        "🔑 Tandaan sa LET: Autotroph = Makes its own food = Algae and Green Plants."
+},
+
+{
+    question:"Self-actualization is the ___ level in Abraham Maslow's hierarchy of needs.",
+    choices:[
+        "lowest",
+        "unknown",
+        "better",
+        "highest"
+    ],
+    answer:"highest",
+    rationale:
+        "Ayon kay Abraham Maslow, ang Self-actualization ang pinakamataas na antas sa kanyang Hierarchy of Needs.<br>"+
+        "Ito ang yugto kung saan naisasakatuparan ng isang tao ang kanyang buong kakayahan, talento, potensyal, at mga pangarap sa buhay.",
+    keywords:
+        "🔑 Self-actualization – Pagsasakatuparan ng sariling kakayahan.<br>"+
+        "🔑 Highest level – Pinakamataas na antas.<br>"+
+        "🔑 Full potential – Buong potensyal.<br>"+
+        "🔑 Personal growth – Pag-unlad ng sarili.<br>"+
+        "🔑 Achieving goals – Pagtupad sa mga layunin.<br>"+
+        "🔑 Tandaan sa LET Exam: Ang Self-actualization ay nasa pinakatuktok ng Maslow's Hierarchy of Needs."
+},
+
+{
+    question:"Which is a check on the executive department by the judiciary in the principle check and balance among branches of the government?",
+    choices:[
+        "Declaring a legislative measure unconsitutional.",
+        "Declaring an act of the President unconstitutional.",
+        "Impeachment of the Chief of Justice of the Supreme Court.",
+        "Determining the salary of the President and Vice-President."
+    ],
+    answer:"Declaring an act of the President unconstitutional.",
+    rationale:
+        "Ang Judiciary (sangay na hudikatura) ay may kapangyarihang suriin kung ang mga aksiyon o kautusan ng Pangulo ay naaayon sa Konstitusyon.<br>"+
+        "Kapag napatunayang labag sa Konstitusyon ang isang aksiyon ng Pangulo, maaari itong ideklarang unconstitutional ng Korte Suprema. Ito ay halimbawa ng Checks and Balances kung saan nililimitahan ng Judiciary ang kapangyarihan ng Executive Department.",
+    keywords:
+        "🔑 Judicial Review – Kapangyarihan ng korte na suriin ang mga batas at aksiyon ng pamahalaan.<br>"+
+        "🔑 Unconstitutional – Labag sa Konstitusyon.<br>"+
+        "🔑 Executive Department – Sangay na pinamumunuan ng Pangulo.<br>"+
+        "🔑 Checks and Balances – Pagbabalanse at paglilimita sa kapangyarihan ng bawat sangay.<br>"+
+        "🔑 Supreme Court – Pinakamataas na hukuman sa Pilipinas.<br>"+
+        "🔑 Tandaan: Judiciary = Judicial Review = Pagdedeklarang unconstitutional sa mga aksiyon ng Executive o batas ng Legislative."
+},
+
+{
+    question:"The three methods of heat energy transfer are ___.",
+    choices:[
+        "conduction, convection and radiation",
+        "condensation, deposition and sublimation",
+        "conduction, conservation and radiation",
+        "radiation, conduction and evaporation"
+    ],
+    answer:"conduction, convection and radiation",
+    rationale:
+        "Ang tatlong paraan ng paglipat ng init o Heat Energy Transfer ay:<br>"+
+        "1. Conduction (Konduksiyon) – Paglipat ng init sa pamamagitan ng direktang pagdikit ng mga bagay. Halimbawa: Pag-init ng metal na kutsara kapag inilagay sa mainit na sabaw.<br>"+
+        "2. Convection (Konbeksiyon) – Paglipat ng init sa pamamagitan ng paggalaw ng likido o gas. Halimbawa: Pag-ikot ng mainit at malamig na tubig habang kumukulo.<br>"+
+        "3. Radiation (Radyasyon) – Paglipat ng init sa pamamagitan ng electromagnetic waves at hindi nangangailangan ng anumang medium. Halimbawa: Init na nagmumula sa Araw.",
+    keywords:
+        "🔑 Conduction – Direct contact (direktang pagdikit).<br>"+
+        "🔑 Convection – Movement of fluids (paggalaw ng likido o gas).<br>"+
+        "🔑 Radiation – Electromagnetic waves (mga alon ng enerhiya).<br>"+
+        "🔑 Heat Transfer – Paglipat ng init.<br>"+
+        "Tandaan sa LET Exam:<br>"+
+        "🔑 CCR = Conduction, Convection, Radiation<br>"+
+        "🔑 Ito ang tatlong pangunahing paraan ng heat transfer."
+},
+
+{
+    question:"All these are main competencies of Carl Linnaeus EXCEPT ___.",
+    choices:[
+        "Botanist",
+        "Physician",
+        "Zoologist",
+        "Philosopher"
+    ],
+    answer:"Philosopher",
+    rationale:
+        "Si Carl Linnaeus ay isang Swedish scientist na kilala bilang Father of Taxonomy. Siya ay pangunahing dalubhasa sa Botany (pag-aaral ng mga halaman), Medicine (pag-aaral at panggagamot sa sakit), at Zoology (pag-aaral ng mga hayop).<br>"+
+        "Hindi Philosopher ang kanyang pangunahing larangan ng kadalubhasaan.",
+    keywords:
+        "🔑 Carl Linnaeus – Father of Taxonomy.<br>"+
+        "🔑 Botanist – Dalubhasa sa mga halaman.<br>"+
+        "🔑 Physician – Doktor o manggagamot.<br>"+
+        "🔑 Zoologist – Dalubhasa sa mga hayop.<br>"+
+        "🔑 Taxonomy – Pag-uuri at pagbibigay ng pangalan sa mga organismo.<br>"+
+        "🔑 Binomial Nomenclature – Sistemang gumagamit ng dalawang pangalan sa bawat species.<br>"+
+        "🔑 Tandaan: Carl Linnaeus = Father of Taxonomy = Classification of Living Organisms."
+},
+
+{
+    question:"In biology, abiotic factors can include: I. water II. humidity III. temperature IV. animals",
+    choices:[
+        "I, II and III️",
+        "I, II, III and IV",
+        "I and III",
+        "II and IV"
+    ],
+    answer:"I, II and III️",
+    rationale:
+        "Ang Abiotic Factors ay mga walang-buhay na bahagi ng kapaligiran na nakaaapekto sa mga organismo at ecosystem.<br>"+
+        "Kabilang dito ang:<br>"+
+        "I. Water – Tubig; mahalaga sa buhay ng mga organismo.<br>"+
+        "II. Humidity – Antas ng halumigmig o dami ng singaw ng tubig sa hangin.<br>"+
+        "III. Temperature – Temperatura o antas ng init at lamig ng kapaligiran.<br>"+
+        "IV. Animals – Mga hayop; hindi ito abiotic dahil ang mga ito ay may buhay.",
+    keywords:
+        "🔑 Abiotic – Non-living (walang buhay).<br>"+
+        "🔑 Biotic – Living (may buhay).<br>"+
+        "🔑 Water – Tubig.<br>"+
+        "🔑 Humidity – Halumigmig.<br>"+
+        "🔑 Temperature – Temperatura.<br>"+
+        "🔑 Ecosystem – Ugnayan ng mga may buhay at walang-buhay na elemento sa kapaligiran.<br>"+
+        "Tandaan sa LET Exam:<br>"+
+        "🔑 Abiotic = Walang buhay (Tubig, hangin, lupa, sikat ng araw, temperatura).<br>"+
+        "🔑 Biotic = May buhay (Tao, hayop, halaman, bacteria)."
+},
+
+{
+    question:"The following are examples of convection EXCEPT ___.",
+    choices:[
+        "ice melting",
+        "ironing clothes️",
+        "boiling water",
+        "air conditioning"
+    ],
+    answer:"ironing clothes️",
+    rationale:
+        "Ang Convection ay paraan ng paglipat ng init sa pamamagitan ng paggalaw ng likido (liquid) o gas.<br>"+
+        "Ang ironing clothes ay halimbawa ng Conduction, hindi convection, dahil naililipat ang init sa pamamagitan ng direktang pagdikit ng mainit na plantsa sa damit.",
+    keywords:
+        "🔑 Convection – Heat transfer through fluid movement.<br>"+
+        "🔑 Conduction – Heat transfer through direct contact.<br>"+
+        "🔑 Radiation – Heat transfer through electromagnetic waves.<br>"+
+        "🔑 Boiling water – Convection.<br>"+
+        "🔑 Ironing clothes – Conduction.<br>"+
+        "🔑 Tandaan: Ironing clothes = Conduction, kaya ito ang sagot sa EXCEPT."
+},
+
+{
+    question:"All these nations are members of the Association of Southeast Asian Nations (ASEAN) EXCEPT ___.",
+    choices:[
+        "Singapore",
+        "Philippines",
+        "Myanmar",
+        "South Korea"
+    ],
+    answer:"South Korea",
+    rationale:
+        "Ang ASEAN (Association of Southeast Asian Nations) ay samahan ng mga bansa sa Timog-Silangang Asya na naglalayong palakasin ang kooperasyon sa ekonomiya, politika, seguridad, at kultura.<br>"+
+        "Ang Singapore, Philippines, at Myanmar ay mga miyembro ng ASEAN. Ang South Korea ay hindi miyembro dahil kabilang ito sa Silangang Asya.",
+    keywords:
+        "🔑 ASEAN – Association of Southeast Asian Nations.<br>"+
+        "🔑 Founded – August 8, 1967.<br>"+
+        "🔑 Bangkok Declaration – Dokumentong nagtatag sa ASEAN.<br>"+
+        "🔑 Founding Members – Indonesia, Malaysia, Philippines, Singapore, Thailand.<br>"+
+        "🔑 South Korea – East Asia, hindi miyembro ng ASEAN.<br>"+
+        "🔑 Tandaan sa LET Exam:<br>"+
+        "🔑 ASEAN = Southeast Asia.<br>"+
+        "🔑 South Korea = East Asia.<br>"+
+        "🔑 Kaya ang tamang sagot ay D. South Korea."
+},
+
+{
+    question:"Who was the founder of the La Liga Filipina?",
+    choices:[
+        "Marcelo H. del Pilar",
+        "Andres Bonifacio",
+        "Jose Rizal",
+        "Graciano Lopez Jaena"
+    ],
+    answer:"Jose Rizal",
+    rationale:
+        "Si Dr. Jose Rizal ang nagtatag ng La Liga Filipina noong Hulyo 3, 1892, sa Tondo, Maynila.<br>"+
+        "Ito ay isang organisasyong naglalayong pag-isahin ang mga Pilipino, itaguyod ang pagkakaisa, tulungan ang bawat kasapi, at isulong ang mapayapang reporma sa ilalim ng pamahalaang Espanyol.",
+    keywords:
+        "🔑 Jose Rizal – Founder of La Liga Filipina.<br>"+
+        "🔑 July 3, 1892 – Petsa ng pagkakatatag.<br>"+
+        "🔑 La Liga Filipina – Organisasyong itinatag para sa pagkakaisa ng mga Pilipino.<br>"+
+        "🔑 Reform Movement – Kilusan para sa mapayapang pagbabago.<br>"+
+        "🔑 Andres Bonifacio – Founder of Katipunan (KKK).<br>"+
+        "🔑 Marcelo H. del Pilar – Propagandist at editor ng La Solidaridad.<br>"+
+        "🔑 Graciano Lopez Jaena – Founder at unang editor ng La Solidaridad.<br>"+
+        "Tandaan sa LET Exam:<br>"+
+        "🔑 La Liga Filipina = Jose Rizal<br>"+
+        "🔑 Katipunan = Andres Bonifacio<br>"+
+        "🔑 La Solidaridad = Graciano Lopez Jaena (unang editor)."
+},
+
+{
+    question:"The greatest common factor of 27 and 36 is ___.",
+    choices:[
+        "15",
+        "4",
+        "30",
+        "9"
+    ],
+    answer:"9",
+    rationale:
+        "Si Dr. Jose Rizal ang nagtatag ng La Liga Filipina noong Hulyo 3, 1892, sa Tondo, Maynila.<br>"+
+        "Ito ay isang organisasyong naglalayong pag-isahin ang mga Pilipino, itaguyod ang pagkakaisa, tulungan ang bawat kasapi, at isulong ang mapayapang reporma sa ilalim ng pamahalaang Espanyol.",
+    keywords:
+        "🔑 Ang Greatest Common Factor (GCF) ay ang pinakamalaking bilang na kayang hatiin nang eksakto ang dalawang numero nang walang natitirang sobra.<br>"+
+        "🔑 Mga factor ng 27:<br>"+
+        "1, 3, 9, 27<br>"+
+        "🔑 Mga factor ng 36:<br>"+
+        "1, 2, 3, 4, 6, 9, 12, 18, 36<br>"+
+        "🔑 Ang mga common factors ay 1, 3, at 9.<br>"+
+        "🔑 Kaya ang pinakamalaking common factor ay 9."
+},
+
+{
+    question:"Which enhances language skills, critical thinking, and empathy?",
+    choices:[
+        "literature️",
+        "theater",
+        "grammar",
+        "music"
+    ],
+    answer:"literature️",
+    rationale:
+        "Ang Literature (Panitikan) ay nagpapahusay ng kasanayan sa wika, kritikal na pag-iisip, at empatiya.<br>"+
+        "Sa pamamagitan ng pagbabasa at pagsusuri ng mga kuwento, nobela, tula, at iba pang akdang pampanitikan, natututo ang isang tao na umunawa ng iba't ibang pananaw, damdamin, karanasan, at sitwasyon sa buhay.",
+    keywords:
+        "🔑 Literature – Panitikan.<br>"+
+        "🔑 Language Skills – Kasanayan sa wika.<br>"+
+        "🔑 Critical Thinking – Mapanuring pag-iisip.<br>"+
+        "🔑 Empathy – Pag-unawa sa damdamin at kalagayan ng ibang tao.<br>"+
+        "🔑 Reading Comprehension – Pag-unawa sa binabasa.<br>"+
+        "🔑 Interpretation – Pagbibigay-kahulugan sa isang akda.<br>"+
+        "Tandaan sa LET Exam:<br>"+
+        "🔑 Literature = Language Skills + Critical Thinking + Empathy."
+},
+
+{
+    question:"Husband is to wife, as bachelor is to ___.",
+    choices:[
+        "cousin",
+        "spinster",
+        "bachelor",
+        "master"
+    ],
+    answer:"spinster",
+    rationale:
+        "Ang ugnayan ng Husband at Wife ay magkatambal na katawagan para sa mag-asawa.<br>"+
+        "Ang Bachelor ay lalaking walang asawa, samantalang ang Spinster ay tradisyonal na katawagan sa babaeng walang asawa.",
+    keywords:
+        "🔑 Husband – Asawang lalaki.<br>"+
+        "🔑 Wife – Asawang babae.<br>"+
+        "🔑 Bachelor – Lalaking walang asawa.<br>"+
+        "🔑 Spinster – Tradisyonal na katawagan sa babaeng walang asawa.<br>"+
+        "🔑 Analogy – Pagtukoy sa magkaparehong ugnayan ng mga salita.<br>"+
+        "🔑 Tandaan: Husband : Wife = Bachelor : Spinster."
+},
+
+{
+    question:"Bahagi ng panalita na naglalarawan o tumuturing sa pangngalan o panghalip ay ___.",
+    choices:[
+        "pang-angkop",
+        "pang-uri",
+        "pang-abay",
+        "pandiwa"
+    ],
+    answer:"pang-uri",
+    rationale:
+        "Ang Pang-uri ay bahagi ng pananalita na naglalarawan o nagbibigay-turing sa pangngalan (noun) o panghalip (pronoun).<br>"+
+        "Halimbawa:<br>"+
+        "- Magandang bulaklak.<br>"+
+        "- Mabait na bata.<br>"+
+        "- Matalinong mag-aaral.<br>"+
+        "Ang mga salitang maganda, mabait, at matalino ay mga pang-uri dahil inilalarawan nila ang pangngalan.",
+    keywords:
+        "🔑 Pang-uri – Naglalarawan sa pangngalan o panghalip.<br>"+
+        "🔑 Pangngalan – Ngalan ng tao, bagay, hayop, lugar o pangyayari.<br>"+
+        "🔑 Panghalip – Pamalit sa pangngalan.<br>"+
+        "🔑 Pang-abay – Naglalarawan sa pandiwa, pang-uri o kapwa pang-abay.<br>"+
+        "🔑 Pandiwa – Salitang nagsasaad ng kilos o galaw.<br>"+
+        "🔑 Pang-angkop – Nag-uugnay ng mga salita upang maging maayos ang pahayag.<br>"+
+        "Tandaan sa LET Exam:<br>"+
+        "🔑 Pang-uri = Naglalarawan sa Pangngalan at Panghalip.<br>"+
+        "🔑 Pang-abay = Naglalarawan sa Pandiwa, Pang-uri at kapwa Pang-abay."
+},
+
+{
+    question:"Which of the following are pen names of Andres Bonifacio? I. Pingkian II. Laong Laan III. Agapito Bagumbayan IV. May pag-asa",
+    choices:[
+        "I and IV",
+        "II and III",
+        "III and IV",
+        "I, II and III"
+    ],
+    answer:"III and IV",
+    rationale:
+        "Si Andres Bonifacio, na kilala bilang Ama ng Katipunan, ay gumamit ng mga sagisag-panulat o pen names na Agapito Bagumbayan at May Pag-asa.<br>"+
+        "Pagsusuri sa bawat pahayag:<br>"+
+        "I. Pingkian – Sagisag-panulat ni Emilio Jacinto.<br>"+
+        "II. Laong Laan – Sagisag-panulat ni Dr. Jose Rizal.<br>"+
+        "III. Agapito Bagumbayan – Sagisag-panulat ni Andres Bonifacio.<br>"+
+        "IV. May Pag-asa – Sagisag-panulat ni Andres Bonifacio.",
+    keywords:
+        "🔑 Andres Bonifacio – Ama ng Katipunan.<br>"+
+        "🔑 Agapito Bagumbayan – Sagisag-panulat ni Bonifacio.<br>"+
+        "🔑 May Pag-asa – Sagisag-panulat ni Bonifacio.<br>"+
+        "🔑 Pingkian – Emilio Jacinto.<br>"+
+        "🔑 Laong Laan – Jose Rizal.<br>"+
+        "🔑 Katipunan (KKK) – Kataastaasan, Kagalanggalangang Katipunan ng mga Anak ng Bayan.<br>"+
+        "Tandaan sa LET Exam:<br>"+
+        "🔑 Bonifacio = Agapito Bagumbayan / May Pag-asa<br>"+
+        "🔑 Emilio Jacinto = Pingkian<br>"+
+        "🔑 Jose Rizal = Laong Laan"
+},
+
+{
+    question:"Rizal was exiled in ___.",
+    choices:[
+        "Dapitan",
+        "Pagadian",
+        "Isabela",
+        "Calamba"
+    ],
+    answer:"Dapitan",
+    rationale:
+        "Si Dr. Jose Rizal ay ipinatapon sa Dapitan, Zamboanga del Norte noong Hulyo 17, 1892, at nanatili roon hanggang 1896.<br>"+
+        "Sa panahon ng kanyang pagkakatapon, nagsagawa siya ng iba't ibang gawain tulad ng pagtuturo, panggagamot, pagsasaka, at pagtulong sa komunidad.",
+    keywords:
+        "🔑 Dapitan – Lugar kung saan ipinatapon si Rizal.<br>"+
+        "🔑 July 17, 1892 – Petsa ng pagdating ni Rizal sa Dapitan.<br>"+
+        "🔑 Exile – Pagpapatapon sa isang lugar.<br>"+
+        "🔑 Zamboanga del Norte – Lalawigan kung saan matatagpuan ang Dapitan.<br>"+
+        "🔑 1892–1896 – Panahon ng pagkakatapon ni Rizal.<br>"+
+        "Tandaan sa LET Exam:<br>"+
+        "🔑 Jose Rizal = Dapitan = 1892–1896."
+},
+
+{
+    question:"All these are water-soluble vitamins EXCEPT ___.",
+    choices:[
+        "Vitamin C",
+        "Thiamine",
+        "Vitamin B12",
+        "Vitamin A"
+    ],
+    answer:"Vitamin A",
+    rationale:
+        "Ang Water-soluble vitamins ay mga bitamina na natutunaw sa tubig. Kabilang dito ang Vitamin B-complex at Vitamin C.<br>"+
+        "Ang Vitamin A ay isang fat-soluble vitamin o bitamina na natutunaw sa taba, hindi sa tubig.",
+    keywords:
+        "🔑 Water-soluble – Natutunaw sa tubig.<br>"+
+        "🔑 Fat-soluble – Natutunaw sa taba.<br>"+
+        "🔑 Thiamine – Vitamin B1.<br>"+
+        "🔑 Vitamin B12 – Cobalamin.<br>"+
+        "🔑 Vitamin A – Fat-soluble vitamin.<br>"+
+        "🔑 Vitamin C – Ascorbic acid.<br>"+
+        "Tandaan sa LET Exam:<br>"+
+        "🔑 Water-soluble = B-complex at C.<br>"+
+        "🔑 Fat-soluble = A, D, E, K.<br>"+
+        "🔑 Kaya ang sagot sa EXCEPT ay D. Vitamin A."
+},
+
+{
+    question:"The peace agreement signed on June 28, 1919, at the end of World War I was the ___.",
+    choices:[
+        "Galleon Trade",
+        "World Trade Agreement",
+        "Treaty of Paris",
+        "Treaty of Versailles"
+    ],
+    answer:"Treaty of Versailles",
+    rationale:
+        "Ang Treaty of Versailles ay kasunduang pangkapayapaan na nilagdaan noong June 28, 1919, upang pormal na wakasan ang digmaan sa pagitan ng Germany at Allied Powers matapos ang World War I.<br>"+
+        "Itinakda rin sa kasunduang ito ang mga parusa at pananagutan ng Germany sa digmaan.",
+    keywords:
+        "🔑 World War I – Unang Digmaang Pandaigdig (1914–1918).<br>"+
+        "🔑 Treaty of Versailles – Peace agreement pagkatapos ng World War I.<br>"+
+        "🔑 June 28, 1919 – Petsa ng paglagda.<br>"+
+        "🔑 Germany – Bansang pinatawan ng mga kondisyon sa kasunduan.<br>"+
+        "🔑 Allied Powers – Mga bansang nagwagi sa World War I.<br>"+
+        "Tandaan sa LET Exam:<br>"+
+        "🔑 World War I = Treaty of Versailles (1919).<br>"+
+        "🔑 Spanish-American War = Treaty of Paris (1898)."
+},
+
+{
+    question:"“The Pickwick Papers” is to Charles Dickens, as “Pride and Prejudice” is to ___.",
+    choices:[
+        "Oscar Wilde",
+        "William Shakespeare",
+        "Jane Austen️",
+        "George Eliot"
+    ],
+    answer:"Jane Austen️",
+    rationale:
+        "Ang The Pickwick Papers ay isang nobelang isinulat ni Charles Dickens, samantalang ang Pride and Prejudice ay isang nobelang isinulat ni Jane Austen.<br>"+
+        "Sinusukat ng tanong ang kaalaman sa ugnayan ng isang akdang pampanitikan at ng may-akda nito (Author and Literary Work).",
+    keywords:
+        "🔑 Author – May-akda.<br>"+
+        "🔑 Novel – Nobela.<br>"+
+        "🔑 Literature – Panitikan.<br>"+
+        "🔑 The Pickwick Papers – Charles Dickens.<br>"+
+        "🔑 Pride and Prejudice – Jane Austen.<br>"+
+        "Tandaan sa LET Exam:<br>"+
+        "🔑 Charles Dickens = The Pickwick Papers.<br>"+
+        "🔑 Jane Austen = Pride and Prejudice."
+},
+
+{
+    question:"What do you think will happen when a plant cell is placed in a hypotonic solution?",
+    choices:[
+        "The plant cell will shrink",
+        "The plant cell will develop a thickened cell wall",
+        "The plant cell will swell",
+        "The plant cell will rupture"
+    ],
+    answer:"The plant cell will swell",
+    rationale:
+        "Kapag ang isang plant cell ay inilagay sa isang hypotonic solution, mas maraming tubig ang pumapasok sa loob ng selula kaysa lumalabas dahil sa proseso ng osmosis.<br>"+
+        "Dahil dito, lumalaki o namamaga ang plant cell at nagiging turgid (matigas at puno ng tubig).<br>"+
+        "Hindi ito madaling pumuputok dahil ang plant cell ay may matibay na cell wall na sumusuporta at pumipigil sa sobrang paglaki nito.",
+    keywords:
+        "🔑 Hypotonic – Mas mababa ang solute concentration sa labas ng cell.<br>"+
+        "🔑 Osmosis – Paggalaw ng tubig sa semipermeable membrane.<br>"+
+        "🔑 Turgid – Namamaga at matigas dahil sa tubig.<br>"+
+        "🔑 Cell Wall – Matibay na panlabas na bahagi ng plant cell.<br>"+
+        "🔑 Hypertonic – Nagiging sanhi ng paglabas ng tubig at pagliit ng cell.<br>"+
+        "🔑 Isotonic – Magkapantay ang konsentrasyon ng solute sa loob at labas.<br>"+
+        "Tandaan sa LET Exam:<br>"+
+        "🔑 Hypotonic = Water enters = Swelling.<br>"+
+        "🔑 Hypertonic = Water exits = Shrinking.<br>"+
+        "🔑 Isotonic = Equal concentration.<br>"+
+        "🔑 Memory Keyword: Hypotonic = Pumapasok ang tubig sa cell."
+},
+
+{
+    question:"What encompasses various genres, styles, forms of expression, reflecting the human experience, culture and society?",
+    choices:[
+        "theater",
+        "architecture",
+        "literature️",
+        "music"
+    ],
+    answer:"literature️",
+    rationale:
+        "Ang Literature (Panitikan) ay sumasaklaw sa iba't ibang genre, estilo, anyo ng pagpapahayag, at mga akdang nagpapakita ng karanasan ng tao, kultura, at lipunan.<br>"+
+        "Kabilang dito ang mga nobela, maikling kuwento, tula, dula, at sanaysay. Ginagamit ang panitikan upang maipahayag ang kaisipan, damdamin, tradisyon, at karanasan ng mga tao.",
+    keywords:
+        "🔑 Literature – Panitikan.<br>"+
+        "🔑 Genres – Mga uri ng akdang pampanitikan.<br>"+
+        "🔑 Styles – Mga estilo ng pagsulat.<br>"+
+        "🔑 Expression – Pagpapahayag.<br>"+
+        "🔑 Human Experience – Karanasan ng tao.<br>"+
+        "🔑 Culture and Society – Kultura at lipunan.<br>"+
+        "Tandaan sa LET Exam:<br>"+
+        "🔑 Literature = Human Experience + Culture + Society."
+},
+
+{
+    question:"What is the amount due on P10,000.00 after adding the annual interest of 12% for 5 years?",
+    choices:[
+        "P14,000.00",
+        "P16,000.00",
+        "P13,000.00",
+        "P15,000.00"
+    ],
+    answer:"P16,000.00",
+    rationale:
+        "Gamit ang formula ng Simple Interest, makukuha natin ang kabuuang halagang babayaran pagkatapos ng 5 taon.<br>"+
+        "Formula:<br>"+
+        "I = P x R x T<br>"+
+        "Kung saan:<br>"+
+        "P = ₱10,000 (Principal)<br>"+
+        "R = 12% o 0.12 (Rate)<br>"+
+        "T = 5 years (Time)",
+    keywords:
+        "🔑 Principal (P) – Orihinal na perang hiniram o ipinuhunan.<br>"+
+        "🔑 Interest (I) – Tubo o dagdag na halaga.<br>"+
+        "🔑 Rate (R) – Porsiyento ng interes.<br>"+
+        "🔑 Time (T) – Tagal ng panahon.<br>"+
+        "🔑 Amount Due (A) – Principal + Interest.<br>"+
+        "🔑 Simple Interest – Interes na kinukuwenta batay sa orihinal na principal.<br>"+
+        "Tandaan sa LET Exam:<br>"+
+        "🔑 Simple Interest = P × R × T<br>"+
+        "🔑 Amount Due = Principal + Interest<br>"+
+        "🔑 ₱10,000 + ₱6,000 = ₱16,000."
+},
+
+{
+    question:"The first book published in the Philippines was ___.",
+    choices:[
+        "Doctrina Christiana",
+        "Pasyong Mahal",
+        "Del Superior Govierno",
+        "Barlaan at Josaphat",
+          ],
+    answer:"Doctrina Christiana",
+    rationale:
+        "Ang Doctrina Christiana ang kinikilalang unang aklat na nailimbag sa Pilipinas noong 1593, sa panahon ng pananakop ng mga Espanyol.<br>"+
+        "Naglalaman ito ng mga aral ng Kristiyanismo, mga panalangin, at mga pangunahing doktrina ng Simbahang Katolika. Nakasulat ito sa wikang Espanyol at Tagalog.",
+    keywords:
+        "🔑 Doctrina Christiana – First printed book in the Philippines.<br>"+
+        "🔑 1593 – Taon ng pagkakalimbag.<br>"+
+        "🔑 Printing Press – Palimbagan.<br>"+
+        "🔑 Christian Doctrine – Mga aral ng Kristiyanismo.<br>"+
+        "🔑 Spanish Colonial Period – Panahon ng pananakop ng Espanya.<br>"+
+        "Tandaan sa LET Exam:<br>"+
+        "🔑 Doctrina Christiana = First Book Printed in the Philippines = 1593."
+},
+
+{
+    question:"Which is the correct description of the sound /p/?",
+    choices:[
+        "voiced bilabial plosive",
+        "voiced labiodental plosive",
+        "voiceless labiodental plosive",
+        "voiceless bilabial plosive",
+          ],
+    answer:"voiceless bilabial plosive",
+    rationale:
+        "Ang Doctrina Christiana ang kinikilalang unang aklat na nailimbag sa Pilipinas noong 1593, sa panahon ng pananakop ng mga Espanyol.<br>"+
+        "Naglalaman ito ng mga aral ng Kristiyanismo, mga panalangin, at mga pangunahing doktrina ng Simbahang Katolika. Nakasulat ito sa wikang Espanyol at Tagalog.",
+    keywords:
+        "🔑 Doctrina Christiana – First printed book in the Philippines.<br>"+
+        "🔑 1593 – Taon ng pagkakalimbag.<br>"+
+        "🔑 Printing Press – Palimbagan.<br>"+
+        "🔑 Christian Doctrine – Mga aral ng Kristiyanismo.<br>"+
+        "🔑 Spanish Colonial Period – Panahon ng pananakop ng Espanya.<br>"+
+        "Tandaan sa LET Exam:<br>"+
+        "🔑 Doctrina Christiana = First Book Printed in the Philippines = 1593."
+},
+
+{
+    question:"Which is the correct description of the sound /p/?",
+    choices:[
+        "voiced bilabial plosive",
+        "voiced labiodental plosive",
+        "voiceless labiodental plosive",
+        "voiceless bilabial plosive",
+          ],
+    answer:"voiceless bilabial plosive",
+    rationale:
+        "Ang tunog na /p/ ay isang voiceless bilabial plosive dahil:<br>"+
+        "Voiceless – Walang pag-vibrate ng vocal cords habang binibigkas ang tunog.<br>"+
+        "Bilabial – Ginagamit ang dalawang labi (upper lip at lower lip) upang mabuo ang tunog.<br>"+
+        "Plosive – Hinaharangan muna ang daloy ng hangin at pagkatapos ay biglang pinakakawalan.<br>"+
+        "Halimbawa ng mga salitang may tunog /p/: pen, pig, pot..",
+    keywords:
+        "🔑 Voiced – May vibration ng vocal cords.<br>"+
+        "🔑 Voiceless – Walang vibration ng vocal cords.<br>"+
+        "🔑 Bilabial – Dalawang labi ang ginagamit.<br>"+
+        "🔑 Labiodental – Ibabang labi at itaas na ngipin.<br>"+
+        "🔑 Plosive – Hinaharang at biglang pinakakawalan ang hangin.<br>"+
+        "Tandaan sa LET Exam:<br>"+
+        "🔑 /p/ = Voiceless Bilabial Plosive<br>"+
+        "🔑 /b/ = Voiced Bilabial Plosive<br>"+
+        "🔑 /f/ = Voiceless Labiodental Fricative<br>"+
+        "🔑 /v/ = Voiced Labiodental Fricative"
+},
+
+{
+    question:"The Second Republic of the Philippines is known as the ___.",
+    choices:[
+        "Malolos Republic",
+        "Japan-sponsored Republic",
+        "Freedom Constitution",
+        "Commonwealth Constitution",
+          ],
+    answer:"Japan-sponsored Republic",
+    rationale:
+        "Ang Second Republic of the Philippines ay kilala bilang Japanese-sponsored Republic o Ikalawang Republika ng Pilipinas.<br>"+
+        "Itinatag ito noong October 14, 1943, sa panahon ng pananakop ng mga Hapones noong World War II. Si Jose P. Laurel ang naging pangulo nito.",
+    keywords:
+        "🔑 Second Republic – Japan-sponsored Republic.<br>"+
+        "🔑 October 14, 1943 – Petsa ng pagkakatatag.<br>"+
+        "🔑 Jose P. Laurel – Pangulo ng Second Republic.<br>"+
+        "🔑 Japanese Occupation – Pananakop ng mga Hapones.<br>"+
+        "🔑 First Republic – Malolos Republic (1899).<br>"+
+        "🔑 Third Republic – Nagsimula noong July 4, 1946.<br>"+
+        "Tandaan sa LET Exam:<br>"+
+        "🔑 First Republic = Emilio Aguinaldo = Malolos Republic.<br>"+
+        "🔑 Second Republic = Jose P. Laurel = Japanese-sponsored Republic.<br>"+
+        "🔑 Third Republic = Manuel Roxas = July 4, 1946."
+},
+
+{
+    question:"Simplify: x–3y (x–8y) – (–6xy+7x)",
+    choices:[
+        "–6x–3xy",
+        "–6x+3xy",
+        "–6x+3xy+24y²",
+        "6x–3xy–24y²",
+          ],
+    answer:"–6x+3xy+24y²",
+    rationale:
+        "Kung ang expression ay:<br>"+
+        "(x-3y)(x-8y)-(-6xy+7x)<br>"+
+        "Gamitin ang FOIL Method upang i-multiply ang dalawang binomial.",
+    keywords:
+        "🔑 Simplify – Pasimplehin ang algebraic expression.<br>"+
+        "🔑 FOIL Method – First, Outer, Inner, Last.<br>"+
+        "🔑 Binomial – Polynomial na may dalawang termino.<br>"+
+        "🔑 Distributive Property – Pagmumultiply ng isang termino sa bawat termino sa loob ng parentheses.<br>"+
+        "🔑 Negative Sign – Nagpapalit ng sign kapag ipinamahagi sa loob ng parentheses.<br>"+
+        "🔑 Like Terms – Mga terminong may magkaparehong variable at exponent.<br>"+
+        "🔑 Combine Like Terms – Pagsasama ng magkakatulad na termino.<br>"+
+        "Tandaan sa LET Exam:<br>"+
+        "🔑 FOIL = First + Outer + Inner + Last.<br>"+
+        "🔑 Laging tandaan: Kapag may negative sign sa labas ng parentheses, baligtarin ang sign ng bawat terminong nasa loob nito."
+},
+
+{
+    question:"Ang “Ama ng Maikling Kwento sa Pilipinas” ay si ___.",
+    choices:[
+        "Jose Garcia Villa",
+        "Jose Corazon de Jesus",
+        "Deogracias Rosario",
+        "Aurelio Tolentino",
+          ],
+    answer:"Deogracias Rosario",
+    rationale:
+        "Si Deogracias A. Rosario ay kinikilalang Ama ng Maikling Kuwento sa Pilipinas dahil sa kanyang malaking kontribusyon sa pagpapaunlad ng maikling kuwento bilang anyong pampanitikan sa bansa.<br>"+
+        "Kilala siya sa paggamit ng makabagong paraan ng pagsulat ng mga maikling kuwento sa wikang Filipino.",
+    keywords:
+        "🔑 Deogracias Rosario – Ama ng Maikling Kuwento.<br>"+
+        "🔑 Jose Corazon de Jesus – Huseng Batute.<br>"+
+        "🔑 Jose Garcia Villa – Makata.<br>"+
+        "🔑 Aurelio Tolentino – Mandudula.<br>"+
+        "🔑 Maikling Kuwento – Akdang pampanitikang maikli na may iisang pangunahing pangyayari.<br>"+
+        "Tandaan sa LET Exam:<br>"+
+        "🔑 Deogracias Rosario = Ama ng Maikling Kuwento sa Pilipinas."
+},
+
+{
+    question:"The natural heritage site that is NOT located in the Philippines is ___.",
+    choices:[
+        "Yosemite National Park",
+        "Rice Terraces",
+        "Apo Reef Natural Park",
+        "Tubbataha Reefs Natural Park",
+          ],
+    answer:"Yosemite National Park",
+    rationale:
+        "Ang Yosemite National Park ay matatagpuan sa California, United States of America (USA), hindi sa Pilipinas.<br>"+
+        "Samantala, ang Rice Terraces, Apo Reef Natural Park, at Tubbataha Reefs Natural Park ay mga likas na yaman o pamanang pangkalikasan na matatagpuan sa Pilipinas.",
+    keywords:
+        "🔑 Yosemite National Park – California, USA<br>"+
+        "🔑 Rice Terraces – Banaue, Ifugao, Philippines<br>"+
+        "🔑 Apo Reef Natural Park – Occidental Mindoro, Philippines<br>"+
+        "🔑 Tubbataha Reefs Natural Park – Sulu Sea, Philippines<br>"+
+        "Tandaan sa LET Exam<br>"+
+        "🔑 Kapag tinanong kung alin ang NOT located in the Philippines, hanapin ang lugar na nasa ibang bansa.<br>"+
+        "🔑 Yosemite = USA; ang tatlo pa = Philippines."
+},
+
+{
+    question:"The equality of two ratios is called a ___.",
+    choices:[
+        "qoutient",
+        "percentage",
+        "fraction",
+        "proportion",
+          ],
+    answer:"proportion",
+    rationale:
+        "Ang proportion ay ang pagkakapantay ng dalawang ratio. Ibig sabihin, magkapareho ang halaga ng dalawang ratio kahit magkaiba ang kanilang mga numero.<br>"+
+        "Halimbawa:<br>"+
+        "\frac{2}{4}=\frac{3}{6}<br>"+
+        "Parehong katumbas ng \(1/2\), kaya ang mga ito ay proportion.",
+    keywords:
+        "🔑 Ratio – paghahambing ng dalawang dami.<br>"+
+        "🔑 Proportion – pagkakapantay ng dalawang ratio.<br>"+
+        "🔑 Percentage – bahagi sa bawat 100.<br>"+
+        "🔑 Fraction – bahagi ng isang buo.<br>"+
+        "🔑 Quotient – sagot sa division.<br>"+
+        "Tandaan sa LET Exam:<br>"+
+        "🔑 Kapag nakita ang pariralang “equality of two ratios,” ang sagot ay PROPORTION."
+},
+
+{
+    question:"All these nations are members of the Association of Southeast Asian Nations (ASEAN) EXCEPT ___.",
+    choices:[
+        "Vietnam",
+        "Thailand",
+        "Mexico️",
+        "Indonesia",
+          ],
+    answer:"Mexico️",
+    rationale:
+        "Ang Mexico ay hindi miyembro ng Association of Southeast Asian Nations (ASEAN) dahil ito ay matatagpuan sa North America.<br>"+
+        "Samantala, ang Vietnam, Thailand, at Indonesia ay kabilang sa mga bansang kasapi ng ASEAN sa Timog-Silangang Asya.",
+    keywords:
+        "🔑 ASEAN – Association of Southeast Asian Nations.<br>"+
+        "🔑 Vietnam – Miyembro ng ASEAN.<br>"+
+        "🔑 Thailand – Miyembro ng ASEAN.<br>"+
+        "🔑 Indonesia – Miyembro ng ASEAN.<br>"+
+        "🔑 Mexico – North America; hindi miyembro ng ASEAN.<br>"+
+        "Tandaan sa LET Exam<br>"+
+        "🔑 Kapag tinanong kung alin ang NOT a member of ASEAN, tandaan na ang Mexico ay nasa North America, hindi Southeast Asia."
+},
+
+{
+    question:"The practical application of ideas that lead to the creation or improvement of goods or services, enhancing value for users or consumers is ___.",
+    choices:[
+        "technology",
+        "innovation️",
+        "science",
+        "invention",
+          ],
+    answer:"innovation️",
+    rationale:
+        "Ang innovation (inobasyon) ay ang praktikal na paggamit ng mga ideya upang makalikha o mapabuti ang mga produkto at serbisyo. Layunin nitong magbigay ng mas mataas na halaga, kalidad, o kapakinabangan sa mga mamimili.<br>"+
+        "Halimbawa: Pagpapabuti ng isang cellphone upang magkaroon ito ng mas mabilis na performance at mas kapaki-pakinabang na mga feature.",
+    keywords:
+        "🔑 Innovation – Pagpapabuti o paglikha ng bagong paraan, produkto, o serbisyo.<br>"+
+        "🔑 Technology – Paggamit ng kaalaman at kagamitan upang makagawa ng praktikal na solusyon.<br>"+
+        "🔑 Science – Sistematikong pag-aaral tungkol sa kalikasan at mundo.<br>"+
+        "🔑 Invention – Paglikha ng isang bagong produkto, kagamitan, o proseso.<br>"+
+        "Tandaan sa LET Exam<br>"+
+        "🔑 Innovation = Pagpapabuti at pagdaragdag ng halaga.<br>"+
+        "🔑 Invention = Paglikha ng bagong bagay.<br>"+
+        "🔑 Science = Pag-aaral at pagtuklas ng kaalaman.<br>"+
+        "🔑 Technology = Praktikal na paggamit ng kaalaman."
+},
+
+{
+    question:"The biological taxonomy system has ___ levels of classification.",
+    choices:[
+        "six",
+        "eight️",
+        "five",
+        "seven",
+          ],
+    answer:"eight️",
+    rationale:
+        "Ang biological taxonomy system ay may walong pangunahing antas ng klasipikasyon sa modernong sistemang ginagamit sa Biology.<br>"+
+        "Ito ay ginagamit upang pangkatin at pangalanan ang mga organismo batay sa kanilang pagkakatulad at ugnayang pang-agham.<br>"+
+        "Walong Antas ng Biological Classification<br>"+
+        "1. Domain – Pinakamalawak na antas.<br>"+
+        "2. Kingdom – Kaharian.<br>"+
+        "3. Phylum – Pangunahing pangkat ng mga organismo.<br>"+
+        "4. Class – Klase.<br>"+
+        "5. Order – Orden.<br>"+
+        "6. Family – Pamilya.<br>"+
+        "7. Genus – Pangkat ng magkakaugnay na species.<br>"+
+        "8. Species – Pinakamakitid na antas; partikular na uri ng organismo.",
+    keywords:
+        "🔑 Taxonomy – Pag-uuri at pagpapangalan sa mga organismo.<br>"+
+        "🔑 Classification – Pagpapangkat ng mga nabubuhay na bagay.<br>"+
+        "🔑 Domain – Pinakamataas o pinakamalawak na antas.<br>"+
+        "🔑 Species – Pinakamababa o pinakapartikular na antas.<br>"+
+        "Tandaan sa LET Exam<br>"+
+        "🔑 D-K-P-C-O-F-G-S<br>"+
+        "🔑 Domain → Kingdom → Phylum → Class → Order → Family → Genus → Species.<br>"+
+        "🔑 May mga lumang aklat na gumagamit ng pitong antas dahil hindi pa kasama ang Domain. Sa modernong sistema, EIGHT ang sagot."
+},
+];
+
+/* =====================================================
+   STATE VARIABLES
+===================================================== */
+
+let currentList = [];
+let currentIndex = 0;
+let userAnswers = [];
+let timerInterval = null;
+let timeLeft = 120;
+
+/* =====================================================
+   SHUFFLE HELPER (FISHER-YATES)
+===================================================== */
+
+function shuffleArray(arr){
+    const copy = [...arr];
+    for(let i = copy.length - 1; i > 0; i--){
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+}
+
+/* =====================================================
+   NAVIGATION & FLOW
+===================================================== */
+
+function startGenEd(){
+    currentList = shuffleArray(genEdQuestions).map(q => ({
+        ...q,
+        shuffledChoices: shuffleArray(q.choices)
+    }));
+    currentIndex = 0;
+    userAnswers = new Array(currentList.length).fill(null);
+
+    document.getElementById("home").style.display = "none";
+    document.getElementById("result").style.display = "none";
+    document.getElementById("reviewer").style.display = "block";
+
+    loadQuestion();
+}
+
+function goHome(){
+    clearInterval(timerInterval);
+    document.getElementById("reviewer").style.display = "none";
+    document.getElementById("result").style.display = "none";
+    document.getElementById("home").style.display = "block";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* =====================================================
+   TIMER
+===================================================== */
+
+function startTimer(){
+    clearInterval(timerInterval);
+    timeLeft = 120;
+    updateTimerDisplay();
+
+    timerInterval = setInterval(() => {
+        timeLeft--;
+        updateTimerDisplay();
+
+        if(timeLeft <= 0){
+            clearInterval(timerInterval);
+            if(userAnswers[currentIndex] === null){
+                handleTimeout();
+            }
+        }
+    }, 1000);
+}
+
+function updateTimerDisplay(){
+    const timerEl = document.getElementById("timer");
+    const mins = String(Math.floor(timeLeft / 60)).padStart(2, "0");
+    const secs = String(timeLeft % 60).padStart(2, "0");
+    timerEl.textContent = `${mins}:${secs}`;
+
+    if(timeLeft <= 20){
+        timerEl.classList.add("warning");
+    } else {
+        timerEl.classList.remove("warning");
+    }
+}
+
+function handleTimeout(){
+    userAnswers[currentIndex] = "__TIMEOUT__";
+    revealAnswer(null);
+}
+
+/* =====================================================
+   RENDER QUESTION
+===================================================== */
+
+function loadQuestion(){
+    const item = currentList[currentIndex];
+    const total = currentList.length;
+
+    document.getElementById("progress").textContent =
+        `Question ${currentIndex + 1} of ${total}`;
+
+    const qEl = document.getElementById("question");
+    qEl.style.animation = "none";
+    qEl.offsetHeight;
+    qEl.style.animation = "questionIn .4s ease";
+    qEl.innerHTML = `${currentIndex + 1}. ${item.question}`;
+
+    const choicesEl = document.getElementById("choices");
+    choicesEl.innerHTML = "";
+
+    const letters = ["A", "B", "C", "D"];
+    item.shuffledChoices.forEach((choiceText, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "choice";
+        btn.innerHTML = `<strong>${letters[idx]}.</strong> ${choiceText}`;
+        btn.onclick = () => selectChoice(choiceText);
+        choicesEl.appendChild(btn);
+    });
+
+    const rationaleEl = document.getElementById("rationale");
+    rationaleEl.style.display = "none";
+    rationaleEl.innerHTML = "";
+
+    const prevBtn = document.querySelector(".prev-btn");
+    prevBtn.disabled = currentIndex === 0;
+    prevBtn.style.opacity = currentIndex === 0 ? "0.5" : "1";
+
+    const nextBtn = document.querySelector(".next-btn");
+    nextBtn.textContent =
+        currentIndex === total - 1 ? "FINISH & VIEW SCORE →" : "NEXT →";
+
+    if(userAnswers[currentIndex] !== null){
+        clearInterval(timerInterval);
+        document.getElementById("timer").textContent = "DONE";
+        document.getElementById("timer").classList.remove("warning");
+        revealAnswer(userAnswers[currentIndex]);
+    } else {
+        startTimer();
+    }
+}
+
+function selectChoice(selectedText){
+    if(userAnswers[currentIndex] !== null) return;
+    clearInterval(timerInterval);
+    userAnswers[currentIndex] = selectedText;
+    revealAnswer(selectedText);
+}
+
+function revealAnswer(selectedText){
+    const item = currentList[currentIndex];
+    const buttons = document.querySelectorAll(".choice");
+
+    buttons.forEach(btn => {
+        btn.disabled = true;
+        const textWithoutPrefix = btn.textContent.replace(/^[A-D]\.\s*/, "").trim();
+
+        if(textWithoutPrefix === item.answer){
+            btn.classList.add("correct");
+        } else if(selectedText && textWithoutPrefix === selectedText){
+            btn.classList.add("wrong");
+        }
+    });
+
+    const rationaleEl = document.getElementById("rationale");
+    const statusNote = selectedText === "__TIMEOUT__"
+        ? `<div style="color:#fbbf24;font-weight:bold;margin-bottom:8px;">⏰ Time's up! Correct Answer: ${item.answer}</div>`
+        : "";
+
+    rationaleEl.innerHTML = `
+        ${statusNote}
+        <strong>📌 Rationale:</strong><br>
+        ${item.rationale}
+        <br><br>
+        <div class="keywords">${item.keywords}</div>
+    `;
+    rationaleEl.style.display = "block";
+}
+
+function previousQuestion(){
+    if(currentIndex > 0){
+        currentIndex--;
+        loadQuestion();
+    }
+}
+
+function nextQuestion(){
+    if(currentIndex < currentList.length - 1){
+        currentIndex++;
+        loadQuestion();
+    } else {
+        showResults();
+    }
+}
+
+/* =====================================================
+   RESULTS & COMPUTATION
+===================================================== */
+
+function showResults(){
+    clearInterval(timerInterval);
+    document.getElementById("reviewer").style.display = "none";
+    document.getElementById("result").style.display = "block";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+
+    const total = currentList.length;
+    let raw = 0;
+
+    currentList.forEach((item, idx) => {
+        if(userAnswers[idx] === item.answer){
+            raw++;
+        }
+    });
+
+    const percent = total > 0 ? (raw / total) * 100 : 0;
+    const weighted = percent * 0.20;
+    const passed = percent >= 75;
+
+    document.getElementById("genEdPercentBig").textContent = `${percent.toFixed(2)}%`;
+    document.getElementById("genEdRaw").textContent = `${raw} / ${total}`;
+    document.getElementById("genEdPercent").textContent = `${percent.toFixed(2)}%`;
+    document.getElementById("genEdWeighted").textContent = `${weighted.toFixed(2)} / 20.00`;
+
+    const overallStatus = document.getElementById("overallStatus");
+    const genEdStatus = document.getElementById("genEdStatus");
+
+    if(passed){
+        overallStatus.textContent = "PASSED BENCHMARK (≥ 75%)";
+        overallStatus.className = "overall-status status-pass";
+
+        genEdStatus.textContent = "PASSED — ABOVE 75% TARGET";
+        genEdStatus.className = "area-status area-pass";
+
+        document.getElementById("resultMessage").innerHTML =
+            "Congratulations! You met the 75% General Education target. Keep practicing across English, Filipino, Math, Science, Social Science, and Ethics to lock in your 20% LET component.";
+    } else {
+        overallStatus.textContent = "NEEDS REVIEW (< 75%)";
+        overallStatus.className = "overall-status status-fail";
+
+        genEdStatus.textContent = "BELOW 75% TARGET — REVIEW RATIONALES";
+        genEdStatus.className = "area-status area-fail";
+
+        document.getElementById("resultMessage").innerHTML =
+            "Keep going! Review the rationales and exam keywords for the items you missed, then retake the drill to push your General Education rating above 75%.";
+    }
+
+    document.getElementById("genEdFormula").innerHTML = `
+        <strong>1. Percentage Score:</strong><br>
+        (${raw} ÷ ${total}) × 100 = <strong>${percent.toFixed(2)}%</strong><br><br>
+        <strong>2. Weighted LET Contribution (20%):</strong><br>
+        ${percent.toFixed(2)}% × 0.20 = <strong>${weighted.toFixed(2)} points</strong> (out of 20.00)
+    `;
+}
+
+</script>
+
+</body>
+</html>
